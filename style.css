@@ -401,41 +401,35 @@ body {
 
 
 
-.parking-lot {
-    max-width:12000px;
-    margin:20px auto;
-    box-shadow: 0 5 px 15px #00000040;
-}
-
-
-For Parking Structure 1
-.parking-lot {
+.parking-1 .parking-lot {
     display:grid;
-    grid-template-columns: 1.5fr 1fr .25fr;
-    gap:12px; 
-    padding:25px 35px;
-    background-color:#687586; 
+    grid-template-columns: 1fr 1fr;
+    gap:12px 55px; 
+    padding:25px 35px; 
+    background-color:#687586;
     border-radius:20px;
     position:relative;
 
 }
 
-/*.parking-lot::before {
+.parking-lot::before {
     content:"";
     position:absolute;
     top:20px;
     bottom:20px;
     left:50%;
     border-left:3px dashed white;
-}*/
+}
 
 .parking-space{
     height:55px;
     background-color:#dfe4e9;
-    border-radius:.5em;
+    border-radius:8px;
     position:relative;
     z-index:1;
 }
+
+
 
 
 
