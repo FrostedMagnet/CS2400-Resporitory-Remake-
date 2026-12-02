@@ -11,30 +11,37 @@
     <title>Parking Structure 1</title>
 </head>
 
-<body>
-    <h1>Parking near building x</h1>
-    <br>
-		<table style="border:6px solid grey;">
-			<tr>
-				<th>Available Spaces</th>
-				<th>ETA</th>
-			</tr>
-			<tr>
-                                <td>40</td>
-                                <td><1 min</td>
-                        </tr>
-			<tr>
-				<td>20</td>
-				<td>2 min</td>
-			</tr>
-			<tr>
-				<td>10</td>
-				<td>5 min</td>
-			</tr>
-		</table>
-	        <button class="building-icon" type="button" onclick="window.location.href='./parking-lot.html'">
-                            Click me
-                            <span class="building-tooltip">Lot 1</span>
-                </button>
+<body class="nearby-parking">
+    <section class="nearby-lots-header">
+        <button class="back-button" type="button" onclick="window.location.href='./MainApplication.html'">
+            Back
+        </button>
+
+        <h1>You selected: x</h1>
+        <p>Here are some nearby lots:</p>
+    </section>
+
+    <section class="nearby-lots-body">
+	    <table class="nearby-lots-table">
+                <tr>
+			<td>Name</td>
+			<td>Available Spaces</td>
+			<td>Distance from x</td>
+			<td>Button</td>
+		</tr>
+		<tr>
+			<th>Parking Lot J</th>
+			<th>30</th>
+			<th>500ft (2.5mins)</th>
+			<th>Go</th>
+		</tr>
+		<tr>
+			<th>Parking Lot M</th>
+			<th>25</th>
+			<th>750ft (4mins)</th>
+			<th>Go</th>
+		</tr>
+	    </table>
+    </section>
 </body>
 </html>
