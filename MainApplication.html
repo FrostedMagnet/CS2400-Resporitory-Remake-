@@ -11,7 +11,7 @@
         <section class="welcome-section">
             <h1>Welcome Bronco Users</h1>
 	    <p>Find Parking Locations around the Cal Poly Pomona Campus.
-               Click on the parking icons to see available parking in real-time. </p>
+               Click on a building to find parking nearby!</p>
 	    
 	    <input type="text" placeholder="Search...">
 
@@ -41,99 +41,67 @@
             <div class="map-container" id="mapContainer">
                 <button class="zoom-button zoom-in" onclick = "zoomIn()">+</button>
                 <button class="zoom-button zoom-out" onclick = "zoomOut()">-</button>
-            
+                
+		<!-- Omit the +/- buttons in this group to allow zooming in/out -->
                 <div class="map-content" id="mapContent">
-                    <img src="cpp campus map.png" alt="Cal Poly Pomona Campus Map">
-                   
+                    <img src="./images/campus_map" alt="Cal Poly Pomona Campus Map">
 
-
-                    <button class="building-icon" style="top:25%; left:32%" type="button" onclick="window.location.href='./buildings/building-1.html'">
+		    <!-- Building Icons -->
+                    <button class="building-icon" style="top:26%; left:32.5%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B1
                             <span class="building-tooltip">Building 1</span>
                     </button>
-                    <button class="building-icon" style="top:35%; left:29%" type="button" onclick="window.location.href='./buildings/building-8.html'">
+                    <button class="building-icon" style="top:35%; left:29%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B3
                             <span class="building-tooltip">Building 3: College of Science Laboratory</span>
                     </button>
-                    <button class="building-icon" style="top:40%; left:30%" type="button" onclick="window.location.href='./buildings/building-15.html'">
+                    <button class="building-icon" style="top:40%; left:30%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B4
                             <span class="building-tooltip">Building 4: Biotechnology Building</span>
                     </button>
-                    <button class="building-icon" style="top:38.5%; left:33%" type="button" onclick="window.location.href='./buildings/building-1.html'">
+                    <button class="building-icon" style="top:38.5%; left:33%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B5
                             <span class="building-tooltip">Building 5: College of Letters, Arts, and Social Sciences</span>
                     </button>
-                    <button class="building-icon" style="top:34%; left:37.5%" type="button" onclick="window.location.href='./buildings/building-15.html'">
+                    <button class="building-icon" style="top:34%; left:37.5%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B6
                             <span class="building-tooltip">Building 6: College of Education and Integrative Studies</span>
                     </button>
-                    <button class="building-icon" style="top:33%; left:31.5%" type="button" onclick="window.location.href='./buildings/building-8.html'">
+                    <button class="building-icon" style="top:33%; left:31.5%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B8
                             <span class="building-tooltip">Building 8: College of Science</span>
                     </button>
-                    <button class="building-icon" style="top:29%; left:39%" type="button" onclick="window.location.href='./buildings/building-9.html'">
+                    <button class="building-icon" style="top:29%; left:39%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B9
                             <span class="building-tooltip">Building 9: College of Engineering</span>
                     </button>
-                    <button class="building-icon" style="top:38%; left:41.5%" type="button" onclick="window.location.href='./buildings/building-15.html'">
+                    <button class="building-icon" style="top:38%; left:41.5%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B15
                             <span class="building-tooltip">Building 15: Library</span>
                     </button>
-                    <button class="building-icon" style="top:29%; left:36%" type="button" onclick="window.location.href='./buildings/building-94.html'">
+                    <button class="building-icon" style="top:29%; left:36%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B94
                             <span class="building-tooltip">Building 94: University Office Building</span>
                     </button>
-                    <button class="building-icon" style="top:39%; left:36%" type="button" onclick="window.location.href='./buildings/building-94.html'">
+                    <button class="building-icon" style="top:39%; left:36%" type="button" onclick="window.location.href='./nearby_parking.html'">
                             B97
                             <span class="building-tooltip">Building 97: Campus Center</span>
                     </button>
 
 
-
-<!--                    <button class="parking-icon" type="button" onclick="window.location.href='./Parking/Parking1.html'">
+                    <!-- Parking Icons -->
+	            <button class="parking-icon" type="button" onclick="window.location.href='./parking-lot.html'">
 			    P
-			    <span class="parking-tooltip">test</span>
+			    <span class="parking-tooltip">Parking Structure 1</span>
                     </button>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-                    <!--The Parking Icon 2->
-                    <button
-                    class = "parking-icon2 parking-two parking-location" 
-                    data-location="structure2"
-                    type = "button"
-                    onclick="window.location.href='./Parking/Parking2.html'">
-                        P
-                        <span class = "parking-tooltip2">Parking Structure 2</span>
+                    <button class="parking-icon2 parking-two parking-location" data-location="structure2" type="button" onclick="window.location.href='./parking-lot.html'">
+                            P
+                            <span class="parking-tooltip2">Parking Structure 2</span>
                     </button>
-
-                    <!--The Parking Icon 3->
-                    <button 
-                    class = "parking-icon3 parking-three parking-location" 
-                    data-location="structure3"
-                    type = "button"
-                    onclick="window.location.href='./Parking/Parking3.html'">
-                        P
-                        <span class = "parking-tooltip3">Parking Structure 3</span>
+                    <button class="parking-icon3 parking-three parking-location" data-location="structure3" type="button" onclick="window.location.href='./parking-lot.html'">
+                            P
+                            <span class="parking-tooltip3">Parking Structure 3</span>
                     </button>
-
-
-		    --->
                 </div>
 	    </div>
         </section>
@@ -153,14 +121,13 @@
             let zoomLevel = 1;
 
             mapContainer.addEventListener("pointerdown", function(event) {
-                if (
-                event.target.closest(".building-icon") ||
+                if ( 
+		event.target.closest(".building-icon") || 
 		event.target.closest(".zoom-button") ||
-                /* event.target.closest(".parking-icon") ||
-                event.target.closest(".parking-icon2") ||
-                event.target.closest(".parking-icon3") 
-		)*/) {
-                    return;
+                event.target.closest(".parking-icon") || 
+		event.target.closest(".parking-icon2") || 
+		event.target.closest(".parking-icon3") ) {
+			return;
                 }
 
                 event.preventDefault();
@@ -178,7 +145,7 @@
             });
 
             mapContainer.addEventListener("pointermove", function(event) {
-                if(!isDragging)return;
+                if(!isDragging) return;
 
                 const distanceX = event.clientX - dragStartX;
                 const distanceY = event.clientY - dragStartY;
