@@ -181,6 +181,76 @@ body {
 }
 
 
+
+
+
+
+
+
+.building-icon {
+    position: absolute;
+    width: 1.75rem;
+    height: 1.75rem;
+    padding:0;
+
+    border: .125rem solid white;
+    border-radius: 50%;
+    background-color: #123c6980;
+    color: #FFFFFFCC;
+
+    text-align:center;
+    font-size: .8rem;
+    cursor: pointer;
+    z-index: 3;
+}
+
+.building-icon:hover {
+    transform: scale(1.2);
+}
+
+.building-tooltip {
+    display: none;
+    position: absolute;
+    top:52px;
+    bottom: auto;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 160px;
+    padding: 9px;
+
+    background-color: white;
+    color: #123c69;
+    border-radius: 7px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: normal;
+    box-shadow: 0 3px 10px #00000050;
+    white-space: nowrap;
+}
+
+.building-icon:hover .building-tooltip{
+    display: block;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /*1st Parking Icon */
 .parking-icon {
     position: absolute; 
@@ -371,11 +441,8 @@ body {
     grid-gap:1em;
 }
 
-
-
 .complete-header {
     order:1;
-    max-width:750px;
 }
 
 .header-text {

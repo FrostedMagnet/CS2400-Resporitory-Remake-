@@ -44,18 +44,75 @@
             
                 <div class="map-content" id="mapContent">
                     <img src="cpp campus map.png" alt="Cal Poly Pomona Campus Map">
-                    
-                    <!--The Parking Icon 1--> 
-                    <button
-                    class="parking-icon parking-one parking-location"
-                    data-location="structure1"
-                    type="button"
-                    onclick="window.location.href='./Parking/Parking1.html'">
-                         P 
-                         <span class = "parking-tooltip">Parking Structure 1</span>
+                   
+
+
+                    <button class="building-icon" style="top:25%; left:32%" type="button" onclick="window.location.href='./buildings/building-1.html'">
+                            B1
+                            <span class="building-tooltip">Building 1</span>
+                    </button>
+                    <button class="building-icon" style="top:35%; left:29%" type="button" onclick="window.location.href='./buildings/building-8.html'">
+                            B3
+                            <span class="building-tooltip">Building 3: College of Science Laboratory</span>
+                    </button>
+                    <button class="building-icon" style="top:40%; left:30%" type="button" onclick="window.location.href='./buildings/building-15.html'">
+                            B4
+                            <span class="building-tooltip">Building 4: Biotechnology Building</span>
+                    </button>
+                    <button class="building-icon" style="top:38.5%; left:33%" type="button" onclick="window.location.href='./buildings/building-1.html'">
+                            B5
+                            <span class="building-tooltip">Building 5: College of Letters, Arts, and Social Sciences</span>
+                    </button>
+                    <button class="building-icon" style="top:34%; left:37.5%" type="button" onclick="window.location.href='./buildings/building-15.html'">
+                            B6
+                            <span class="building-tooltip">Building 6: College of Education and Integrative Studies</span>
+                    </button>
+                    <button class="building-icon" style="top:33%; left:31.5%" type="button" onclick="window.location.href='./buildings/building-8.html'">
+                            B8
+                            <span class="building-tooltip">Building 8: College of Science</span>
+                    </button>
+                    <button class="building-icon" style="top:29%; left:39%" type="button" onclick="window.location.href='./buildings/building-9.html'">
+                            B9
+                            <span class="building-tooltip">Building 9: College of Engineering</span>
+                    </button>
+                    <button class="building-icon" style="top:38%; left:41.5%" type="button" onclick="window.location.href='./buildings/building-15.html'">
+                            B15
+                            <span class="building-tooltip">Building 15: Library</span>
+                    </button>
+                    <button class="building-icon" style="top:29%; left:36%" type="button" onclick="window.location.href='./buildings/building-94.html'">
+                            B94
+                            <span class="building-tooltip">Building 94: University Office Building</span>
+                    </button>
+                    <button class="building-icon" style="top:39%; left:36%" type="button" onclick="window.location.href='./buildings/building-94.html'">
+                            B97
+                            <span class="building-tooltip">Building 97: Campus Center</span>
                     </button>
 
-                    <!--The Parking Icon 2-->
+
+
+<!--                    <button class="parking-icon" type="button" onclick="window.location.href='./Parking/Parking1.html'">
+			    P
+			    <span class="parking-tooltip">test</span>
+                    </button>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                    <!--The Parking Icon 2->
                     <button
                     class = "parking-icon2 parking-two parking-location" 
                     data-location="structure2"
@@ -65,7 +122,7 @@
                         <span class = "parking-tooltip2">Parking Structure 2</span>
                     </button>
 
-                    <!--The Parking Icon 3-->
+                    <!--The Parking Icon 3->
                     <button 
                     class = "parking-icon3 parking-three parking-location" 
                     data-location="structure3"
@@ -74,6 +131,9 @@
                         P
                         <span class = "parking-tooltip3">Parking Structure 3</span>
                     </button>
+
+
+		    --->
                 </div>
 	    </div>
         </section>
@@ -94,11 +154,12 @@
 
             mapContainer.addEventListener("pointerdown", function(event) {
                 if (
-                event.target.closest(".zoom-button") ||
-                event.target.closest(".parking-icon") ||
+                event.target.closest(".building-icon") ||
+		event.target.closest(".zoom-button") ||
+                /* event.target.closest(".parking-icon") ||
                 event.target.closest(".parking-icon2") ||
                 event.target.closest(".parking-icon3") 
-                ) {
+		)*/) {
                     return;
                 }
 
