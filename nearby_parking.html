@@ -12,35 +12,53 @@
 </head>
 
 <body class="nearby-parking">
-    <section class="nearby-lots-header">
-        <button class="back-button" type="button" onclick="window.location.href='./MainApplication.html'">
-            Back
-        </button>
+	<section class="nearby-lots-header">
+		
+	        <h1>You selected: x</h1>
+	        <p>Here are some nearby lots:</p>
+	</section>
 
-        <h1>You selected: x</h1>
-        <p>Here are some nearby lots:</p>
-    </section>
-
-    <section class="nearby-lots-body">
+	<section class="nearby-lots-body">
+	    <!-- Need to remove all this copied code and instead use .json imports with single-line tables rows/elements-->
 	    <table class="nearby-lots-table">
                 <tr>
 			<td>Name</td>
 			<td>Available Spaces</td>
 			<td>Distance from x</td>
-			<td>Button</td>
+			<td>Live map</td>
 		</tr>
 		<tr>
-			<th>Parking Lot J</th>
+			<th>Lot J</th>
 			<th>30</th>
 			<th>500ft (2.5mins)</th>
-			<th>Go</th>
+			<th>
+				<a href="./parking-lot.html" class="button button--view-parking">View Parking</a>
+			</th>
 		</tr>
 		<tr>
-			<th>Parking Lot M</th>
+			<th>Lot M</th>
 			<th>25</th>
 			<th>750ft (4mins)</th>
-			<th>Go</th>
+			<th>   
+				<a href="./parking-lot.html" class="button button--view-parking">View Parking</a>
+                        </th>
 		</tr>
+		<tr>
+                        <th>Structure 1</th>
+                        <th>67</th>
+			<th>50ft (<1mins)</th>
+                        <th>
+				<a href="./parking-lot.html" class="button button--view-parking">View Parking</a>
+                        </th>
+                </tr>
+                <tr>
+                        <th>Lot P</th>
+                        <th>12</th>
+                        <th>1200ft (6mins)</th>
+                        <th>
+				<a href="./parking-lot.html" class="button button--view-parking">View Parking</a>
+                        </th>
+                </tr>
 	    </table>
     </section>
 </body>
