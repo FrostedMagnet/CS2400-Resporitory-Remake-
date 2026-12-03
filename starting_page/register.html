@@ -1,27 +1,106 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Register Page</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create account | Bronco Parking</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="authorization.js"></script>
 </head>
-<body>
-    <h1>Register Page</h1>
-    <form>
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username">
-        <br><br>
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
-        <br><br>
+<body class="auth">
 
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email">
-        <br><br>
+    <!-- Account Registration Form -->
+    <main class="auth-card">
+        <h1>Create account</h1>
+        <p class="sub">It takes a few seconds.</p>
 
-        <input type="submit" value="Register">
-    </form>
-    <button onclick="window.location.href='login.html'">Login</button>
+        <form id="f" novalidate>
+
+            <!-- Username Input -->
+            <div class="field">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <!-- Email Input -->
+            <div class="field">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <!-- Password Input -->
+            <div class="field">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <!-- Error Message -->
+            <p class="error" id="err" role="alert"></p>
+
+            <!-- Submit Registration -->
+            <button class="btn" type="submit">
+                Create account
+            </button>
+
+        </form>
+
+        <!-- Link to Existing Account Login -->
+        <p class="auth-alt">
+            Already registered?
+            <a href="login.html">Log in</a>
+        </p>
+    </main>
+
+    <script>
+        // Handle account registration when the form is submitted
+        f.addEventListener('submit', e => {
+
+            // Prevent the browser from refreshing the page
+            e.preventDefault();
+
+            // Retrieve and clean the username
+            const u = username.value.trim();
+
+            // Validate the registration fields
+            if (!u || !email.value.includes('@') || !password.value) {
+                err.textContent =
+                    'Enter a username, a valid email, and a password.';
+                return;
+            }
+
+            // Attempt to register the new account
+            if (!Auth.register(u, password.value)) {
+                err.textContent =
+                    'That username is taken. Choose another.';
+                return;
+            }
+
+            // Log in the newly registered user
+            Auth.login(u, password.value);
+
+            // Redirect to the main application
+            location.href = 'MainApplication.html';
+        });
+    </script>
 
 </body>
 </html>

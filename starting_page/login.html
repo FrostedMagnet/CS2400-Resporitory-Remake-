@@ -1,25 +1,93 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>Login Page</title>
-    <link rel="stylesheet" href="loginStyle.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log in | Bronco Parking</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="authorization.js"></script>
 </head>
 
-<body>
-    <h1>Login Page</h1>
+<body class="auth">
 
-    <form>
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username">
-        <br><br>
+    <!-- Login form -->
+    <main class="auth-card">
 
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password">
-        <br><br>
+        <h1>Log in</h1>
 
-        <input type="submit" value="Login">
-    </form>
+        <p class="sub">
+            Sign in to find parking at Cal Poly Pomona.
+        </p>
 
-    <button onclick="window.location.href='MainApplication.html'">Register</button>
+        <form id="f" novalidate>
+
+            <!-- Username field -->
+            <div class="field">
+                <label for="username">Username</label>
+
+                <input
+                    type="text"
+                    id="username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <!-- Password field -->
+            <div class="field">
+                <label for="password">Password</label>
+
+                <input
+                    type="password"
+                    id="password"
+                    autocomplete="current-password"
+                    required
+                >
+            </div>
+
+            <!-- Error message -->
+            <p class="error" id="err" role="alert"></p>
+
+            <!-- Submit button -->
+            <button class="btn" type="submit">
+                Log in
+            </button>
+
+        </form>
+
+        <!-- Registration link -->
+        <p class="auth-alt">
+            No account?
+            <a href="register.html">Create one</a>
+        </p>
+
+    </main>
+
+    <!-- Login functionality -->
+    <script>
+        // Redirect users who are already logged in
+        if (Auth.current()) {
+            location.replace('MainApplication.html');
+        }
+
+        // Handle login form submission
+        document.getElementById('f').addEventListener('submit', e => {
+
+            e.preventDefault();
+
+            if (Auth.login(username.value.trim(), password.value)) {
+                location.href = 'MainApplication.html';
+            } else {
+                err.textContent =
+                    'Incorrect username or password. Check both and try again.';
+            }
+
+        });
+    </script>
+
 </body>
 </html>

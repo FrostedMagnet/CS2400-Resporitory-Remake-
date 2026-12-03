@@ -1,76 +1,90 @@
+
 <!DOCTYPE html>
-<html lang ="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta 
-        name="viewpoint" 
-        content="width=device-width, inital-scale=1.0">
-        <link rel="stylesheet" href="../style.css">
-        <title>Parking Navigation</title>
-    </head>
+<html lang="en">
 
-    <body>
-        <section class="availability-header">
-        <h1>Parking Space Available</h1>
-        <p id="spaceMessage"></p>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Navigation | Bronco Parking</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="authorization.js"></script>
+    <script>
+        Auth.require();
+    </script>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Hero section -->
+        <section class="hero">
+            <h1>Parking space available</h1>
+            <p id="spaceMessage"></p>
         </section>
-        
 
+        <!-- Navigation map -->
         <section class="navigation-map">
-            <img src="../images/campus_map" alt="CPP Campus Map">
+
+            <img src="./images/campus_map" alt="Cal Poly Pomona campus map">
 
             <div class="start-marker">A</div>
             <div class="destination-marker">P</div>
 
             <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none">
-                <polyline points="25,70,35,65,45,55 55,60,65,68,70,72"></polyline>
+                <polyline points="25,70 35,65 45,55 55,60 65,68 70,72"></polyline>
             </svg>
-        
+
         </section>
 
-         <p class="navigation-message">
-            Please Follow the Route from Your Location A to your Parking Space
-        </p>
+        <!-- Trip information -->
+        <section class="card trip">
 
-        <div class="trip-info">
-            <p id="estimateTime"></p>
-            <p id="estimateMiles"></p>
+            <div>
+                <p>Follow the route from your location (A) to your space (P).</p>
 
-        <button id="startNavigation" type="button">
-            Begin Navigation
-        </button>
+                <p>
+                    <b id="t"></b> ·
+                    <b id="m"></b>
+                </p>
+            </div>
 
-        <p id="navigationStatus"></p>
-        </div>
+            <!-- Navigation actions -->
+            <div class="actions">
 
+                <a class="btn btn-outline" href="MainApplication.html">
+                    Back to campus map
+                </a>
 
+                <button class="btn btn-green" id="start" type="button">
+                    Begin navigation
+                </button>
 
-        <button
-        class="back-button"
-        type="button"
-         onclick="window.location.href='../MainApplication.html'">
-            Back to Campus Map
-        </button>
+            </div>
 
-       <script>
-        const parkingSpaceNumber=Math.floor(Math.random() * 30) + 1;
+        </section>
 
-        document.getElementById("spaceMessage").textContent=
-            "Your assigned parking space is Space " + parkingSpaceNumber;
+    </div>
 
-        // Navigation
-        const estimatedMinutes =Math.floor(Math.random()*9) +2;
-        const estimatedMiles =(Math.random()*1.4+0.2).toFixed(1);
+    <!-- Page functionality -->
+    <script>
+        Auth.topbar(true);
 
-        document.getElementById("estimateTime").textContent=
-        "Estimated time: " + estimatedMinutes + " Mins";
+        spaceMessage.textContent =
+            'Your assigned parking space is Space ' +
+            (Math.floor(Math.random() * 30) + 1);
 
-        document.getElementById("estimateMiles").textContent=
-        "Estimated distance: " + estimatedMiles + "miles";
-        
-        document.getElementById("startNavigation").addEventListener("click", function() {
-            window.location.href="NavigationStarted.html";
-        });
-       </script>
-    </body>
+        t.textContent =
+            (Math.floor(Math.random() * 9) + 2) + ' min';
+
+        m.textContent =
+            (Math.random() * 1.4 + 0.2).toFixed(1) + ' miles';
+
+        start.onclick = () => location.href = 'NavigationStarted.html';
+    </script>
+
+</body>
 </html>

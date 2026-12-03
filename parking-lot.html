@@ -1,100 +1,134 @@
-<!DOCTYPE html>
-<html lang = "en">
-    
 
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta charset = "UTF-8">
-    <meta 
-    name="viewport" 
-    content = "width=device-width,initial-scale = 1.0">
-    <link rel="stylesheet" href="./style.css">
-    <title>Parking Structure 1</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Structure | Bronco Parking</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="authorization.js"></script>
+    <script>
+        Auth.require();
+    </script>
 </head>
 
-<body class="parking-lot">
-        <section class="parking-lot-header">
-            <h1>Parking Structure X</h1>
-            <p>This page contains information about Parking Structure X</p>
-	    <a href="./MainApplication.html" class="button button--home">Home</a>
-    
-            <table style="width:100%; margin:0 auto;">
-	        <tr>
-                    <th>Available Spaces</th>
-                    <th>Estimated Time To Park</th>
-	        </tr>
-                <tr>
-		    <td><span id="available_spaces"></span> spaces</td>
-	    	    <td><1 min</td>
-                </tr>
-            </table>
+<body>
+    <div class="page">
+
+        <!-- Parking Structure Heading and Statistics -->
+        <section class="hero">
+            <h1>Parking Structure</h1>
+            <p>Live space availability.</p>
+
+            <div class="stats">
+
+                <!-- Available Parking Spaces -->
+                <div class="stat">
+                    <b id="available_spaces">0</b>
+                    <span>Available spaces</span>
+                </div>
+
+                <!-- Estimated Parking Time -->
+                <div class="stat">
+                    <b>&lt; 1 min</b>
+                    <span>Estimated time to park</span>
+                </div>
+
+            </div>
         </section>
-    
 
-    <div class="parking-lot-right">
-        <h1>Live Map</h1>
-        <section class="parking-lot-visual">
-            <div class="parking-space"></div>
-            <div class="parking-space"></div>
+        <!-- Parking Structure Visualization -->
+        <section class="card">
+            <div class="lot-visual" id="lot"></div>
 
-            <div class="parking-space"></div>
-            <div class="parking-space"></div>
+            <!-- Parking Availability Legend -->
+            <p class="legend">
+                <span>
+                    <i class="dot" style="background: var(--green)"></i>
+                    Available (select to navigate)
+                </span>
 
-            <div class="parking-space"></div>
-            <div class="parking-space"></div>
-  
-            <div class="parking-space"></div>
-            <div class="parking-space"></div>
+                <span>
+                    <i class="dot" style="background: var(--red)"></i>
+                    Occupied
+                </span>
+            </p>
+        </section>
 
-            <div class="parking-space"></div>
-            <div class="parking-space"></div>
-
-            <div class="parking-space"></div>
-            <div class="parking-space"></div>
-    </section>
     </div>
 
-      
-     <script>
-        let avail_spaces = 0; 
-        document.addEventListener("DOMContentLoaded", function () {
-        const parkingSpaces=document.querySelectorAll(".parking-space");      
-        parkingSpaces.forEach(function(space) {
-            const statusIcon = document.createElement("span");
+    <script>
+        // Initialize the navigation bar
+        Auth.topbar(true);
 
-            const isAvailable = Math.random() < 0.5;
+        // Tracks the number of available parking spaces
+        let avail = 0;
 
-            if(isAvailable) {
-                avail_spaces = avail_spaces + 1;
-		statusIcon.className = "space-status available";
-                statusIcon.textContent = "✓";
-                statusIcon.setAttribute("data-tooltip", "Available parking space");
-                statusIcon.setAttribute("aria-label", "Available Parking Space");
-                
-                statusIcon.addEventListener("click", function() {
-                    window.location.href="AvailableSpace.html";
-                });
+        // Generate 12 parking spaces
+        for (let i = 0; i < 12; i++) {
+
+            // Create the individual parking space container
+            const space = document.createElement('div');
+            space.className = 'parking-space';
+
+            // Create the status indicator for the parking space
+            const s = document.createElement('span');
+
+            // Randomly determine whether the parking space is available
+            if (Math.random() < 0.5) {
+
+                // Available parking space
+                avail++;
+
+                s.className = 'space-status available';
+                s.textContent = '✓';
+
+                // Tooltip displayed when hovering over the space
+                s.dataset.tooltip = 'Available. Select to navigate';
+
+                // Make the available space accessible as a button
+                s.setAttribute('role', 'button');
+                s.tabIndex = 0;
+                s.setAttribute('aria-label', 'Available parking space');
+
+                // Navigate to the available parking page
+                const go = () => location.href = 'AvailableSpace.html';
+
+                // Navigate when the available space is clicked
+                s.onclick = go;
+
+                // Allow keyboard navigation using Enter
+                s.onkeydown = e => {
+                    if (e.key === 'Enter') go();
+                };
+
             } else {
-                    const carIcon = document.createElement("span");
-                    carIcon.className="car-icon";
-                    carIcon.textContent="🚗";
-                    carIcon.setAttribute("data-tooltip", "Car is parked");
-                    
 
-                    space.appendChild(carIcon);
+                // Occupied parking space
+                space.insertAdjacentHTML(
+                    'beforeend',
+                    '<span class="car-icon" data-tooltip="Car is parked">🚗</span>'
+                );
 
-                statusIcon.className="space-status occupied";
-                statusIcon.textContent = "×";
-                statusIcon.setAttribute("data-tooltip", "Occupied parking space");
-                statusIcon.setAttribute("aria-label","Occupied Parking Space")
-            
+                s.className = 'space-status occupied';
+                s.textContent = '×';
+                s.dataset.tooltip = 'Occupied';
+
+                s.setAttribute('aria-label', 'Occupied parking space');
             }
 
-            space.appendChild(statusIcon);
-            
-        });
-       document.getElementById("available_spaces").textContent = avail_spaces;
-     });
-     </script>
-     
+            // Add the status indicator to the parking space
+            space.appendChild(s);
+
+            // Add the completed parking space to the visualization
+            lot.appendChild(space);
+        }
+
+        // Display the total number of available spaces
+        available_spaces.textContent = avail;
+    </script>
 </body>
 </html>
