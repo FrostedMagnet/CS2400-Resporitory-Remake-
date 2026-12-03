@@ -9,7 +9,7 @@
 </head>
 
 <body>
-
+    <!--Icon Bar-->
     <nav class="icon-nav" aria-label="Main navigatoin">
         <a href="../MainApplication.html">
             <img src="../Home.png" alt="Home">
@@ -18,7 +18,7 @@
 
         <a href="../MainApplication.html#campus-map">
             <img src="../Campus Map Icons.png" alt="Campus Map">
-            <span>Full Map</span>
+            <span>Campus Map</span>
         </a>
 
         <a href="../login.html">
@@ -27,11 +27,12 @@
         </a>
     </nav>
 
-
+<!--Page Title -->
     <section class="parking-header">
         <h1>Parking Structure 3</h1>
 	<table style="width:100%; margin:0 auto;">
             <tr>
+                <!--Table heading-->
                 <th>Available Spaces</th>
                 <th>Estimated Time To Park</th>
             </tr>
@@ -66,42 +67,56 @@
 
 
     <script>
+        //Stores the total number of available spaces 
         let avail_spaces = 0;
+        //runs after the HTML page finsihes loading 
 	document.addEventListener("DOMContentLoaded", function () {
-
+            //Finds every element with the class "parking-space"
              const parkingSpaces = document.querySelectorAll(".parking-space");
-
+            //Repeat the code for every parking space 
             parkingSpaces.forEach(function(space) {
+                //Create a new span for the status symbol 
                 const statusIcon=document.createElement("span");
+                //Random choose avilable or occupied 
                 const isAvailable=Math.random() < 0.5;
 
                 if(isAvailable) {
+                    //Increase the avilable-space count 
 		    avail_spaces += 1;
                     statusIcon.className="space-status available";
+                    //Display a check mark 
                     statusIcon.textContent="✓";
+                    //Adds tooltip and accessibiility text 
                     statusIcon.setAttribute("data-tooltip", "Available Parking Space");
                     statusIcon.setAttribute("aria-label", "Available Parking Space");
-
+                    //Opens AvailableSpace.html when clicked 
                      statusIcon.addEventListener("click", function() {
                     window.location.href="AvailableSpace.html";
                 });
                 } else {
+                    //Create a car icon for an occupied space 
                     const carIcon=document.createElement("span");
 
                     carIcon.className="car-icon";
                     carIcon.textContent="🚗";
+                    //Adds tooltip text for the car 
                     carIcon.setAttribute("data-tooltip", "Car is parked");
 
+                    //Places the car inside the parking space 
                     space.appendChild(carIcon);
 
+                    //Style the space as occupied 
                     statusIcon.className="space-status occupied";
+                    //Display an X mark 
                     statusIcon.textContent="×";
+                    //Adds tooltip and accessibility text 
                     statusIcon.setAttribute("data-tooltip", "Occupied Parking Space");
                     statusIcon.setAttribute("aria-label", "Occupied Parking Space");
                 }
-
+                //Adds the check mark for X mark to the parking space 
                 space.appendChild(statusIcon);
             });
+            //Display the total number of available spaces 
           document.getElementById("available_spaces").textContent = avail_spaces;
 
         });

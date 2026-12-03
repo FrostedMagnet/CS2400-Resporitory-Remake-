@@ -9,9 +9,10 @@
         <title>Parking Navigation</title>
     </head>
 
+
+    <!--This is the page that will display the icon bars on the top-->
     <body>
 
-      
         <nav class="icon-nav" aria-label="Main navigatoin">
             <a href="../MainApplication.html">
                 <img src="../Home.png" alt="Home">
@@ -30,7 +31,7 @@
         </nav>
 
 
-    
+        <!--Display the title of "Parking Space Available"-->
         <section class="availability-header">
         <h1>Parking Space Available</h1>
         <p id="spaceMessage"></p>
@@ -40,9 +41,12 @@
         <section class="navigation-map">
             <img src="../cpp campus map.png" alt="CPP Campus Map">
 
+            <!--Marks where the user begins-->
             <div class="start-marker">A</div>
+            <!--Marks the available parking destination with a P -->
             <div class="destination-marker">P</div>
 
+            <!--Draw a route line from the starting point to the parking location-->
             <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none">
                 <polyline points="25,70,35,65,45,55 55,60,65,68,70,72"></polyline>
             </svg>
@@ -52,36 +56,43 @@
          <p class="navigation-message">
             Please Follow the Route from Your Location A to your Parking Space
         </p>
-
+        
+        <!--Create the navigation information and button for the avilable parking space-->
         <div class="trip-info">
-            <p id="estimateTime"></p>
-            <p id="estimateMiles"></p>
+            <!--Detail of the navigation-->
+            <p id="estimateTime"></p>   <!--Time to reach the parking Space-->
+            <p id="estimateMiles"></p>  <!--Distance to the parking Space-->
 
+        <!--The button that will Begin the navigation -->
         <button id="startNavigation" type="button">
             Begin Navigation
         </button>
-
+``
         <p id="navigationStatus"></p>
         </div>
 
 
-
+       
        <script>
+        //Generate a random parking space 
         const parkingSpaceNumber=Math.floor(Math.random() * 30) + 1;
 
+        //Update spaceMessage with the available space 
         document.getElementById("spaceMessage").textContent=
             "Your assigned parking space is Space " + parkingSpaceNumber;
 
-        // Navigation
+        //Generate an estimated parking time 
         const estimatedMinutes =Math.floor(Math.random()*9) +2;
+        //Generates a distnace from apprioximate miles 
         const estimatedMiles =(Math.random()*1.4+0.2).toFixed(1);
 
+        //Dispaly the time and distance on the page 
         document.getElementById("estimateTime").textContent=
         "Estimated time: " + estimatedMinutes + " Mins";
 
         document.getElementById("estimateMiles").textContent=
         "Estimated distance: " + estimatedMiles + "miles";
-        
+        //When the user clcik Begin Navigation, it opens to NavigationStarted.html 
         document.getElementById("startNavigation").addEventListener("click", function() {
             window.location.href="NavigationStarted.html";
         });

@@ -11,6 +11,7 @@
     <title>Filter Parking</title>
 </head>
 
+<!--The Icon Bar-->
 <body>
 
     <nav class="icon-nav" aria-label="Main navigatoin">
@@ -42,14 +43,14 @@
             <tr>
 		<td><span id="available_spaces"></span> spaces</td>
 	    	<td>
-                <span id="estimateTime">0</span> mins
+                <span id="estimateTime"></span> mins
             </td>
   	    </tr>
 	</table>
     </section>
     
 
-
+<!--The strucuture of the Parking Space-->
     <section class="parking-lot">
         <div class="parking-space"></div>
         <div class="parking-space"></div>
@@ -71,50 +72,72 @@
     </section>
 
    
-    
+     
      <script>
-        let avail_spaces = 0; 
+        let avail_spaces = 0; //Keeps track of how many parking spaces are available
+        //Waits until the entire HTML page has loaded
         document.addEventListener("DOMContentLoaded", function () {
-        const parkingSpaces=document.querySelectorAll(".parking-space");      
-        parkingSpaces.forEach(function(space) {
-            const statusIcon = document.createElement("span");
 
+        //Finds all elements with the class"parking-space"    
+        const parkingSpaces=document.querySelectorAll(".parking-space");    
+        //Repeats this code for every parking space   
+        parkingSpaces.forEach(function(space) {
+            //Create an element to show the parking status 
+            const statusIcon = document.createElement("span");
+            //Randomly decide whether the space is available
+            //Math.random() creates a number between 0 and 1 
             const isAvailable = Math.random() < 0.5;
 
             if(isAvailable) {
+                //Adds one to the available space count 
                 avail_spaces = avail_spaces + 1;
+                //Gives the status icons its available styling 
 		statusIcon.className = "space-status available";
+                //Shows a check mark 
                 statusIcon.textContent = "✓";
+                //Adds information for accessibility and tooltips 
                 statusIcon.setAttribute("data-tooltip", "Available parking space");
                 statusIcon.setAttribute("aria-label", "Available Parking Space");
                 
+                //Opens AvailableSpace.html when the check mark is clicked 
                 statusIcon.addEventListener("click", function() {
                     window.location.href="AvailableSpace.html";
                 });
             } else {
+                //Creates a car icon for an occupied parking space 
                     const carIcon = document.createElement("span");
+                    //Gives the car icons its CSS styling 
                     carIcon.className="car-icon";
+                    //Display the Icon
                     carIcon.textContent="🚗";
+                    //Adds tooltip information
                     carIcon.setAttribute("data-tooltip", "Car is parked");
                     
-
+                    //Adds car icon inside the parking space 
                     space.appendChild(carIcon);
 
+                    //Gives the status icon its occupied styling 
                 statusIcon.className="space-status occupied";
+                //Shows an X Mark 
                 statusIcon.textContent = "×";
+                //Adds tooltip and accessibility information
                 statusIcon.setAttribute("data-tooltip", "Occupied parking space");
                 statusIcon.setAttribute("aria-label","Occupied Parking Space")
             
             }
 
+            //Adds the check mark or X mark to the parking space
             space.appendChild(statusIcon);
 
 
             
         });
-        
+    
+    //Creates a estimated time 
     const estimatedMinutes=Math.floor(Math.random()*11)+2;
+    //Display the number of available parkign spaces 
        document.getElementById("available_spaces").textContent = avail_spaces;
+       //Display the estimated parking time 
        document.getElementById("estimateTime").textContent=estimatedMinutes;
      });
      </script>
