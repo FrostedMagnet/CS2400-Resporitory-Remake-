@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -27,10 +26,7 @@
         <!-- Main layout -->
         <div class="layout">
 
-
-	    <!-- ??? why aside instead of a div?? -->
-
-            <!-- Left sidebar -->
+	    <!-- Left sidebar -->
             <aside class="sidebar">
 
                 <!-- Search and filter (top card) -->
@@ -45,8 +41,7 @@
 
                         <!-- Entire filter class -->
                         <div class="filter-wrap">
-
-			    <!-- Initial filter button -->
+			    <!-- Main filter button -->
                             <button
                                 class="btn btn-outline"
                                 id="filterBtn"
@@ -61,7 +56,7 @@
                                 ></span>
                             </button>
 
-			    <!-- Filter dropdown -->
+			    <!-- Filter dropdown & switches -->
                             <div class="filter-menu filter-panel" id="filterMenu" hidden>
                                 <h4>Show on map</h4>
 
@@ -150,7 +145,7 @@
                         <img src="./images/campus_map" alt="Cal Poly Pomona campus map">
 
                         <!-- Icons generated in javascript -->
-                        <!--<div id="icons"></div-->
+                        <div id="icons"></div>
                     </div>
                 </div>
             </section>
@@ -158,8 +153,8 @@
     </div>
 
 
-    <!-- a bit unnecessary & outside the class' scope
-    <!-- Parking information dialog 
+<!-- a bit outside class scope, is it necessary?
+	<!-- Parking information dialog->
     
     <dialog
         id="parkingDialog"
@@ -198,8 +193,9 @@
 
     <!-- JavaScript functionality -->
     <script>
-        // Initialize navigation bar
-        Auth.topbar();
+        /* Initialize navigation bar */
+// is it just me, or does this line crash the page
+	// Auth.topbar();
 
         // Map coordinates for buildings, parking structures, and lots
         const buildings = [
@@ -226,11 +222,10 @@
         ];
 
 
-	// non-functional?
-        // Generate map icons
+	// Retreive icons <div> location to inject buttons
         const icons = document.getElementById('icons');
 
-	// Use array lists to generate icons for
+	// Use array lists to generate icons
 	// for buildings, structures, and lots
         buildings.forEach(([s, n, t, l]) =>
             icons.insertAdjacentHTML(
@@ -282,8 +277,8 @@
         );
 
 
-
-	/***** why use .parkingDialog instead of .icons (line 166?) ****/
+/***** 
+a bit outside class scope, is it necessary?
 
         // Parking popup
         const dlg = document.getElementById('parkingDialog');
@@ -291,7 +286,7 @@
         // Detect clicks on parking icons
         icons.addEventListener('click', e => {
 
-            const b = e.target.closest('.parking-icon');
+            const b = ev.target.closest('.parking-icon');
 
             if (!b) return;
 
@@ -313,13 +308,11 @@
                 dlg.close();
             }
 
-        });
-
-	/**** hello>>>>>>??? ****/
+        }); 
 
 
 
-
+******/
 
 
 
@@ -345,7 +338,6 @@
             }
 
             e.preventDefault();
-
             dragging = true;
 
             sx = e.clientX;
@@ -355,9 +347,7 @@
 
             mapContainer.setPointerCapture(e.pointerId);
             mapContainer.classList.add('dragging');
-
         });
-
 
         // Move the map while dragging
         mapContainer.addEventListener('pointermove', e => {
@@ -368,59 +358,43 @@
             updateMap();
         });
 
-
         // Stop dragging
-        const stop = e => {
+        function stop(e) {
             dragging = false;
-
             mapContainer.releasePointerCapture?.(e.pointerId);
             mapContainer.classList.remove('dragging');
         };
-
-
         mapContainer.addEventListener('pointerup', stop);
         mapContainer.addEventListener('pointercancel', stop);
 
-
         // Zoom in
         function zoomIn() {
-
             zoom = Math.min(3, zoom + 0.2);
-
             updateMap();
-
         }
-
 
         // Zoom out
         function zoomOut() {
-
             zoom = Math.max(1, zoom - 0.2);
-
             updateMap();
-
         }
-
 
         // Update map position and scale
         function updateMap() {
-
             const w = mapContainer.clientWidth;
             const h = mapContainer.clientHeight;
 
             mapX = Math.max(
-                Math.min(0, w - w * zoom),
-                Math.min(mapX, 0)
-            );
-
-            mapY = Math.max(
-                Math.min(0, h - h * zoom),
+		    Math.min(0, w - (w * zoom)), 
+		    Math.min(mapX, 0)
+	    );
+	    mapY = Math.max(
+                Math.min(0, h - (h * zoom)),
                 Math.min(mapY, 0)
             );
 
             mapContent.style.transform =
                 `translate(${mapX}px, ${mapY}px) scale(${zoom})`;
-
         }
 
         const switches = [
@@ -429,94 +403,59 @@
 
         // Apply search and filter settings
         function applyFilters() {
-
             const q = search.value.trim().toLowerCase();
-
             const on = {};
 
             switches.forEach(s => {
                 on[s.dataset.filter] = s.checked;
             });
 
-
             // Show or hide map icons
             document.querySelectorAll('#icons [data-type]').forEach(el => {
-
                 el.hidden = !(
                     on[el.dataset.type] &&
                     el.dataset.name.includes(q)
                 );
-
             });
-
 
             // Update active filter count
             const off = switches.filter(s => !s.checked).length;
-
             filterCount.textContent = off;
-
             filterCount.hidden = off === 0;
-
         }
-
 
         // Search buildings as the user types
         search.addEventListener('input', applyFilters);
-
 
         // Update filters when switches change
         switches.forEach(s =>
             s.addEventListener('change', applyFilters)
         );
 
-
         // Reset all filters
         resetFilters.addEventListener('click', () => {
-
             switches.forEach(s => s.checked = true);
-
             applyFilters();
-
         });
-
 
         // Open and close filter menu
         filterBtn.addEventListener('click', () => {
-
             filterMenu.hidden = !filterMenu.hidden;
-
-            filterBtn.setAttribute(
-                'aria-expanded',
-                !filterMenu.hidden
-            );
-
+            filterBtn.setAttribute('aria-expanded',!filterMenu.hidden);
         });
-
 
         // Close filter menu when clicking outside
         document.addEventListener('click', e => {
-
             if (!e.target.closest('.filter-wrap')) {
-
                 filterMenu.hidden = true;
-
                 filterBtn.setAttribute('aria-expanded', 'false');
-
             }
-
-        });
-
+	});
 
         // Close filter menu with Escape key
         document.addEventListener('keydown', e => {
-
-            if (e.key === 'Escape') {
-                filterMenu.hidden = true;
-            }
-
+            if (e.key === 'Escape') { filterMenu.hidden = true; }
         });
-
     </script>
-
 </body>
 </html>
