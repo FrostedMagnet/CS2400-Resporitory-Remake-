@@ -96,13 +96,19 @@
         // Initialize the navigation bar
  //       Auth.topbar(true);
 
+
+	let avail_spaces = [];
+	for (let i = 0; i < 4; i++) {
+		avail_spaces.push(Math.floor(Math.random() * 13));
+	}
+
         // Parking lot data:
         // [Name, Available Spaces, Distance in Feet, Walking Time in Minutes]
         const lots = [
-            ['Lot J', 30, 500, 2.5],
-            ['Lot M', 25, 750, 4],
-            ['Structure 1', 67, 50, 0.5],
-            ['Lot P', 12, 1200, 6]
+            ['Lot J', avail_spaces[0], 500, 2.5],
+            ['Lot M', avail_spaces[1], 750, 4],
+            ['Structure 1', avail_spaces[2], 50, 0.5],
+            ['Lot P', avail_spaces[3], 1200, 6]
         ];
 
         // Stores the currently selected sorting option
@@ -141,7 +147,7 @@
                         <td>${l[2]}</td>
                         <td>${l[3] < 1 ? '< 1' : l[3]}</td>
                         <td>
-                            <a class="btn" href="parking-lot.html">
+			    <a class="btn" href="parking-lot.html?id=${l[1]}">
                                 View parking
                             </a>
                         </td>

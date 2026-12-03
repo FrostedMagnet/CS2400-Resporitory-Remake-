@@ -54,28 +54,28 @@
     </div>
 
     <script>
-        // Initialize the navigation bar
+	// Initialize the navigation bar
         //Auth.topbar(true);
 
-        // Tracks the number of available parking spaces
-        let avail = 0;
+	// Retrieve available spaces
+	const urlParams = new URLSearchParams(window.location.search);
+    	const avail = parseInt(urlParams.get('id'), 10);
+	
+	// Create a randomized array of 12 (to randomize the lot)
+	const randomizedArray = Array.from({ length: 12 }, (_, i) => i)
+                               .sort(() => Math.random() - 0.5);
 
-        // Generate 12 parking spaces
+	// Generate 12 icons
         for (let i = 0; i < 12; i++) {
-
             // Create the individual parking space container
             const space = document.createElement('div');
             space.className = 'parking-space';
 
-            // Create the status indicator for the parking space
+	    // Create the status indicator for the parking space
             const s = document.createElement('span');
 
-            // Randomly determine whether the parking space is available
-            if (Math.random() < 0.5) {
-
-                // Available parking space
-                avail++;
-
+            // Generate available spaces 
+	    if (randomizedArray[i] < avail) {
                 s.className = 'space-status available';
                 s.textContent = '✓';
 
