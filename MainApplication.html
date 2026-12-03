@@ -7,18 +7,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Campus Map | Bronco Parking</title>
-
     <link rel="stylesheet" href="style.css">
 
     <script src="authorization.js"></script>
 
-    <script>
-        Auth.require();
-    </script>
+    <script>Auth.require();</script>
 </head>
 
 <body>
-
     <!-- Main page content -->
     <div class="page">
 
@@ -31,14 +27,15 @@
         <!-- Main layout -->
         <div class="layout">
 
-            <!-- Sidebar -->
+
+	    <!-- ??? why aside instead of a div?? -->
+
+            <!-- Left sidebar -->
             <aside class="sidebar">
 
-                <!-- Search and filter section -->
+                <!-- Search and filter (top card) -->
                 <div class="card">
-
                     <div class="search-row">
-
                         <input
                             type="search"
                             id="search"
@@ -46,9 +43,10 @@
                             aria-label="Search buildings"
                         >
 
-                        <!-- Filter menu -->
+                        <!-- Entire filter class -->
                         <div class="filter-wrap">
 
+			    <!-- Initial filter button -->
                             <button
                                 class="btn btn-outline"
                                 id="filterBtn"
@@ -63,12 +61,8 @@
                                 ></span>
                             </button>
 
-                            <div
-                                class="filter-menu filter-panel"
-                                id="filterMenu"
-                                hidden
-                            >
-
+			    <!-- Filter dropdown -->
+                            <div class="filter-menu filter-panel" id="filterMenu" hidden>
                                 <h4>Show on map</h4>
 
                                 <!-- Parking structure filter -->
@@ -107,39 +101,29 @@
                                     <span class="track"></span>
                                 </label>
 
-                                <button
-                                    type="button"
-                                    class="reset"
-                                    id="resetFilters"
-                                >
+                                <button type="button" class="reset" id="resetFilters">
                                     Reset filters
                                 </button>
-
                             </div>
                         </div>
 
                     </div>
                 </div>
 
-                <!-- Recommended buildings -->
+                <!-- Popular buildings (bottom card) -->
                 <div class="card recommended">
-
                     <h3>Popular buildings</h3>
-
                     <ul>
                         <li>Library</li>
                         <li>Building 8: College of Science</li>
                         <li>Building 9: College of Engineering</li>
                         <li>Building 42</li>
                     </ul>
-
                 </div>
-
             </aside>
 
-            <!-- Campus map section -->
+            <!-- Campus map -->
             <section>
-
                 <div class="map-container" id="mapContainer">
 
                     <!-- Zoom controls -->
@@ -157,30 +141,26 @@
                         type="button"
                         aria-label="Zoom out"
                         onclick="zoomOut()"
-                    >
+		    >
                         −
                     </button>
 
-                    <!-- Map content -->
+                    <!-- Map itself -->
                     <div class="map-content" id="mapContent">
+                        <img src="./images/campus_map" alt="Cal Poly Pomona campus map">
 
-                        <img
-                            src="./images/campus_map"
-                            alt="Cal Poly Pomona campus map"
-                        >
-
-                        <!-- Map icons are generated here -->
-                        <div id="icons"></div>
-
+                        <!-- Icons generated in javascript -->
+                        <!--<div id="icons"></div-->
                     </div>
                 </div>
-
             </section>
-
         </div>
     </div>
 
-    <!-- Parking information dialog -->
+
+    <!-- a bit unnecessary & outside the class' scope
+    <!-- Parking information dialog 
+    
     <dialog
         id="parkingDialog"
         class="modal"
@@ -212,15 +192,16 @@
         </div>
 
     </dialog>
+    -->
+
+
 
     <!-- JavaScript functionality -->
     <script>
-
         // Initialize navigation bar
         Auth.topbar();
 
-        // Building locations
-
+        // Map coordinates for buildings, parking structures, and lots
         const buildings = [
             ['B1', 'Building 1', 26, 32.5],
             ['B3', 'Building 3: College of Science Laboratory', 35, 29],
@@ -233,18 +214,11 @@
             ['B94', 'Building 94: University Office Building', 29, 36],
             ['B97', 'Building 97: Campus Center', 39, 36]
         ];
-
-
-        // Parking structure locations
-
         const structures = [
             ['Parking Structure 1', 72, 70],
             ['Parking Structure 2', 9, 55],
             ['Parking Structure 3', 35, 20]
         ];
-
-        // Parking lot locations
-
         const lots = [
             ['Lot J', 48, 22],
             ['Lot M', 62, 40],
@@ -252,11 +226,12 @@
         ];
 
 
+	// non-functional?
         // Generate map icons
-
         const icons = document.getElementById('icons');
 
-        // Generate building icons
+	// Use array lists to generate icons for
+	// for buildings, structures, and lots
         buildings.forEach(([s, n, t, l]) =>
             icons.insertAdjacentHTML(
                 'beforeend',
@@ -274,8 +249,6 @@
             )
         );
 
-
-        // Generate parking structure icons
         structures.forEach(([n, t, l]) =>
             icons.insertAdjacentHTML(
                 'beforeend',
@@ -292,9 +265,7 @@
             )
         );
 
-
-        // Generate parking lot icons
-        lots.forEach(([n, t, l]) =>
+	lots.forEach(([n, t, l]) =>
             icons.insertAdjacentHTML(
                 'beforeend',
                 `<button
@@ -310,10 +281,12 @@
             )
         );
 
+
+
+	/***** why use .parkingDialog instead of .icons (line 166?) ****/
+
         // Parking popup
-
         const dlg = document.getElementById('parkingDialog');
-
 
         // Detect clicks on parking icons
         icons.addEventListener('click', e => {
@@ -342,30 +315,31 @@
 
         });
 
-        // Map pan and zoom
+	/**** hello>>>>>>??? ****/
 
+
+
+
+
+
+
+        // Map pan and zoom
         const mapContainer = document.getElementById('mapContainer');
         const mapContent = document.getElementById('mapContent');
 
-
         // Map movement variables
         let dragging = false;
+        let zoom = 1;
 
-        let sx = 0;
+	let sx = 0;
         let sy = 0;
-
         let bx = 0;
         let by = 0;
-
         let mapX = 0;
         let mapY = 0;
 
-        let zoom = 1;
-
-
         // Start dragging the map
         mapContainer.addEventListener('pointerdown', e => {
-
             if (e.target.closest('.building-icon, .parking-icon, .zoom-button')) {
                 return;
             }
@@ -376,12 +350,10 @@
 
             sx = e.clientX;
             sy = e.clientY;
-
             bx = mapX;
             by = mapY;
 
             mapContainer.setPointerCapture(e.pointerId);
-
             mapContainer.classList.add('dragging');
 
         });
@@ -389,26 +361,20 @@
 
         // Move the map while dragging
         mapContainer.addEventListener('pointermove', e => {
-
             if (!dragging) return;
 
             mapX = bx + e.clientX - sx;
             mapY = by + e.clientY - sy;
-
             updateMap();
-
         });
 
 
         // Stop dragging
         const stop = e => {
-
             dragging = false;
 
             mapContainer.releasePointerCapture?.(e.pointerId);
-
             mapContainer.classList.remove('dragging');
-
         };
 
 
