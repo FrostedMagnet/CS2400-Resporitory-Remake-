@@ -81,6 +81,11 @@ body {
     gap: 1rem;
 }
 
+/* to bypass flexbox properties & allow filter-button to lay ontop */
+body {
+    position: relative;
+}
+
 .welcome-section {
     display: flex;
     flex-direction: column;

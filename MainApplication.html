@@ -14,16 +14,14 @@
                Click on a building to find parking nearby!</p>
 	    
 	    <input type="text" placeholder="Search...">
-<!--
-	    <button id="filterButton" class="filter-button" type="button">Filter Parking</button>
 
-	    <div id="filterMenu" class="filter-menu" hidden>
- 		<button type="button" data-filter="all">Show All</button>
-                <button type="button" data-filter="structure1">Parking Structure 1</button>
-                <button type="button" data-filter="structure2">Parking Structure 2</button>
-                <button type="button" data-filter="structure3">Parking Structure 3</button>
+            <button class="button button--filter" type="button">Filter</button>
+            <div class="button--filter-menu" hidden>
+                <button class="button" type="button" data-filter="structure">Parking Structure</button>
+                <button class="button" type="button" data-filter="lot">Parking Lot</button>
+                <button class="button" type="button" data-filter="building">Building</button>
             </div>
-	    -->
+
 	    <section class="recommended-buildings">
 	        <hr style="border:none">	
 		<b>Recommended Buildings</b>
@@ -105,8 +103,7 @@
                 </div>
 	    </div>
         </section>
-
-       <script>
+        <script>
             const mapContainer = document.getElementById("mapContainer");
             const mapContent = document.getElementById("mapContent");
 
@@ -195,14 +192,9 @@
                 mapContent.style.transform = `translate(${mapX}px, ${mapY}px) scale(${zoomLevel})`;
             }
 
-
-
-
-            //Filter Button
-            const filterButton=document.getElementById("filterButton");
-            const filterMenu=document.getElementById("filterMenu");
+	    const filterButton=document.querySelector(".button--filter");
+            const filterMenu=document.querySelector(".button--filter-menu");
             const filterOption=document.querySelectorAll("[data-filter]");
-            const parkingLocations=document.querySelectorAll(".parking-location");
 
             filterButton.addEventListener("click", function() {
                 filterMenu.hidden=!filterMenu.hidden;
@@ -213,7 +205,7 @@
                     const selectedFilter=option.dataset.filter;
 
                     parkingLocations.forEach(function (location) {
-                        location.hidden = 
+                        location.hidden =
                             selectedFilter !== "all" &&
                             location.dataset.location !== selectedFilter;
                     });
@@ -221,6 +213,6 @@
                     filterMenu.hidden=true;
                 });
             });
-            </script>
+        </script>
     </body>
-    </html>
+</html>
