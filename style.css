@@ -62,7 +62,7 @@ body {
     border-radius: .5em;
 }
 
-/* filter menu layout; overwrites regular button properties */
+/* filter menu buttons... overwrites regular button properties */
 .button--filter-menu .button {
     width: 100%;
     text-align: left;
@@ -74,24 +74,7 @@ body {
     background: transparent;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* MainApplication.html */
 .main {
     display: flex;
     justify-content: center;
@@ -126,84 +109,7 @@ body {
     text-align: left;
 }
 
-/*
-.filter-button {    
-    font-size:1rem;
-    background-color:#19508B;
-    color:#e8f5e9;
-    border:none;
-    border-radius:.5rem;
-    padding:.5rem;
-    cursor:pointer;
-}
-
-.welcome-section .filter-button:hover {
-    background-color:#35c98b;
-}
-
-.welcome-section .filter-menu {
-    display:flex;
-    flex-direction:column;
-    gap:.5rem;
-    width:250px;
-    padding:12px;
-    background-color:white;
-    border-radius:.5rem;
-}
-
-.filter-menu button{
-    padding: 8px;
-    background-color:#f2f5f8;
-    color:#123c69;
-    border:1px solid #ccd5df;
-    border-radius:5px;
-    cursor:pointer;
-}
-
-.filter-menu button:hover {
-    background-color:#dcebd6;
-}
-*/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/*The Interactive Map*/
+/* Interactive Map*/
 .map-container {
     position: relative;
     width: 65rem;
@@ -262,13 +168,6 @@ body {
     top: 4.1875rem;
 }
 
-
-
-
-
-
-
-
 .building-icon {
     position: absolute;
     width: 1.75rem;
@@ -308,24 +207,6 @@ body {
 .building-icon:hover .building-tooltip{
     display: block;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 /*1st Parking Icon */
 .parking-icon {
@@ -478,32 +359,12 @@ body {
     display:block;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/* nearby-parking.html */
 .nearby-parking {
 	display: flex;
 	flex-direction: column;
 	justify-content: flex-start;
 	align-items: center;
-	border:2px solid blue;
 	gap:1rem;
 }
 
@@ -534,6 +395,7 @@ body {
 .nearby-lots-table th {
 	padding: 1em;
 }
+
 .nearby-lots-table {
 	justify-self: center; 
 	width: 95%;
@@ -544,133 +406,33 @@ body {
 }
 
 
-/*
-.button--view-parking {
 
+
+
+
+
+.parking-lot {
+	display: grid;
+	grid-template-columns: .5fr 1fr;
+	grid-gap: 1em;
 }
 
-
-
-.view-parking-button {
-	border-radius: .3rem;
-	padding: .5em;
-	background-color: #284E77; 
-	color: white;
-	border: none;
-	box-shadow: 0 .125em .25em #00000040;
-
-}
-
-
-
-
-
-.-button {
-    position:absolute;
-    top:1.5em;
-    left:1.5em;
-    margin:0;
-    padding: .75em .75em;
-    font-size:.9em;
-    background-color:#123C69;
-    color:white;
-    border-radius:.5em;
-    border:none;
-    cursor:pointer;
-    box-shadow: 0 .125em .25em #00000040;
-    transition:background-color 0.2s, transform 0.2s;
-}
-
-.back-button:hover {
-    background-color: #35c98b;
-    transform: translateY(-2px);
-}
-
-
-
-.filter-button {
-    font-size:1rem;
-    background-color:#19508B;
-    color:#e8f5e9;
-    border:none;
-    border-radius:.5rem;
-    padding:.5rem;
-    cursor:pointer;
-}
-
-.filter-button:hover {
-    background-color:#35c98b;
-}
-
-*/
-
- 
-
-
-
-
-
-
-
-
-
-
-
-.parking-1 {
-    display:grid;
-    grid-template-columns: .5fr 1fr;
-    grid-gap:1em;
-}
-.parking-2 {
-    display:grid;
-    grid-template-columns: .5fr 1fr;
-    grid-gap:1em;
-}
-.parking-3 {
-    display:grid;
-    grid-template-columns: .5fr 1fr;
-    grid-gap:1em;
-}
-
-.complete-header {
-    order:1;
-}
-
-.header-text {
-    padding: 1.5em;
+.parking-lot-header {
+    order: 1;
+    padding: .5em;
     text-align:center;   
     background: linear-gradient(135deg, #123c69, #1A4977);
     color:white;
-    border-radius:1em;
+    border-radius:.5em;
     box-shadow: 0 .5em 1em #00000040;
 }
 
-.back-button {
-    position:absolute;
-    top:1.5em;
-    left:1.5em;
-    margin:0;
-    padding: .75em .75em;
-    font-size:.9em;
-    background-color:#123C69;
-    color:white;
-    border-radius:.5em;
-    border:none;
-    cursor:pointer;
-    box-shadow: 0 .125em .25em #00000040;
-    transition:background-color 0.2s, transform 0.2s;
-}
-
-.back-button:hover {
-    background-color: #35c98b;
-    transform: translateY(-2px);
-}
-
-.parking-lot {
-    order:2;
+.parking-lot-visual {
+    order: 2;
     position: relative;
+    border: 2px solid red;
     padding:1.5em 2.25em;
-    background-color:#687586;
+    background-color:#667586;
     border-radius:1.25em;
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -683,12 +445,11 @@ body {
     background-color:#dfe4e9;
     border-radius:.5em;
     position:relative;
-    z-index:1;
+    /*z-index:1;*/
     display:flex;
     align-items: center;
     justify-content: space-between;
     padding:1em;
-    position:relative;
 }
 
 .space-status {
@@ -742,6 +503,16 @@ body {
     white-space:nowrap;
     z-index:10;
 }
+
+
+
+
+
+
+
+
+
+
 
 
 
