@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang = "en">
+    
+
+<head>
+    <meta charset = "UTF-8">
+    <meta 
+    name="viewport" 
+    content = "width=device-width,initial-scale = 1.0">
+    <link rel="stylesheet" href="../style.css">
+    <title>Filter Parking</title>
+</head>
+
+<body>
+
+    <nav class="icon-nav" aria-label="Main navigatoin">
+        <a href="../MainApplication.html">
+            <img src="../Home.png" alt="Home">
+            <span>Home</span>
+        </a>
+
+        <a href="../MainApplication.html#campus-map">
+            <img src="../Campus Map Icons.png" alt="Campus Map">
+            <span>Full Map</span>
+        </a>
+
+        <a href="../login.html">
+            <img src="../Exit Icon.png" alt="Exit">
+            <span>Exit</span>
+        </a>
+    </nav>
+
+
+    <section class="parking-header">
+        <h1>Filter Parking</h1>
+
+	<table style="width:100%; margin:0 auto;">
+	    <tr>
+    	    	<th>Available Spaces</th>
+            	<th>Estimated Time To Park</th>
+	    </tr>
+            <tr>
+		<td><span id="available_spaces"></span> spaces</td>
+	    	<td>
+                <span id="estimateTime">0</span> mins
+            </td>
+  	    </tr>
+	</table>
+    </section>
+    
+
+
+    <section class="parking-lot">
+        <div class="parking-space"></div>
+        <div class="parking-space"></div>
+
+        <div class="parking-space"></div>
+        <div class="parking-space"></div>
+
+        <div class="parking-space"></div>
+        <div class="parking-space"></div>
+
+        <div class="parking-space"></div>
+        <div class="parking-space"></div>
+
+        <div class="parking-space"></div>
+        <div class="parking-space"></div>
+
+        <div class="parking-space"></div>
+        <div class="parking-space"></div>
+    </section>
+
+   
+    
+     <script>
+        let avail_spaces = 0; 
+        document.addEventListener("DOMContentLoaded", function () {
+        const parkingSpaces=document.querySelectorAll(".parking-space");      
+        parkingSpaces.forEach(function(space) {
+            const statusIcon = document.createElement("span");
+
+            const isAvailable = Math.random() < 0.5;
+
+            if(isAvailable) {
+                avail_spaces = avail_spaces + 1;
+		statusIcon.className = "space-status available";
+                statusIcon.textContent = "✓";
+                statusIcon.setAttribute("data-tooltip", "Available parking space");
+                statusIcon.setAttribute("aria-label", "Available Parking Space");
+                
+                statusIcon.addEventListener("click", function() {
+                    window.location.href="AvailableSpace.html";
+                });
+            } else {
+                    const carIcon = document.createElement("span");
+                    carIcon.className="car-icon";
+                    carIcon.textContent="🚗";
+                    carIcon.setAttribute("data-tooltip", "Car is parked");
+                    
+
+                    space.appendChild(carIcon);
+
+                statusIcon.className="space-status occupied";
+                statusIcon.textContent = "×";
+                statusIcon.setAttribute("data-tooltip", "Occupied parking space");
+                statusIcon.setAttribute("aria-label","Occupied Parking Space")
+            
+            }
+
+            space.appendChild(statusIcon);
+
+
+            
+        });
+        
+    const estimatedMinutes=Math.floor(Math.random()*11)+2;
+       document.getElementById("available_spaces").textContent = avail_spaces;
+       document.getElementById("estimateTime").textContent=estimatedMinutes;
+     });
+     </script>
+
+</body>
+</html>

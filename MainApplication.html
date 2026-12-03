@@ -20,26 +20,92 @@
         <section class = "parking-section">
             <h2>Campus Parking Map</h2>
 
-            <button id="filterButton" type="button">
-                Filter Parking
-            </button>
+          <div class="filter-controls">
+                <button id="filterButton" type="button">
+                    Filter Parking 
+                </button>
 
-            <div id="filterMenu" class="filter-menu" hidden>
-                <button type="button" data-filter="all">Show All</button>
+                <div id="filterMenu" class="filter-menu" hidden>
                 
-               <button type="button" data-filter="structure1">
-                Parking Structure 1 
-               </button>
+                <label for="distanceFilter">Distance</label>
+                <select id ="distanceFilter">
+                    <option>Any distance</option>
+                    <option>Within 0.2 miles</option>
+                    <option>Within 0.5 miles</option>
+                    <option>Within 1 mile</option>
+                </select>
 
-               <button type="button" data-filter="structure2">
-                Parking Structure 2
-               </button>
+                <label for="locationFilter">Location</label>
+                <select id="locationFilter">
+                    <option>Any location</option>
+                    <option>Near Academic Buildings</option>
+                    <option>Near Residential Halls</option>
+                    <option>Near Sports Facilities</option>
+                    <option>Parking Structure 1</option>
+                    <option>Parking Structure 2</option>
+                    <option>Parking Structure 3</option>
+                    <option>Near Campus Center</option>
+                    <option>Near Building A</option>
+                    <option>Near Building B</option>
+                    <option>Near Building C</option>
+                </select>
 
-               <button type="button" data-filter="structure3">
-                Parking Structure 3 
-               </button>
+
+                <label for="timeFilter">Time</label>
+                <select id="timeFilter">
+                    <option>Any time</option>
+                    <option>Morning 9:00 AM - 12:00 PM</option>
+                    <option>Afternoon 12:00 PM - 5:00 PM</option>
+                    <option>Evening 5:00 PM - 9:00 PM</option>
+                </select>
+
+                <label for="parkingType">Parking Type</label>
+                <select id="parkingType">
+                    <option>Any Parking Type</option>
+                    <option>Parking Structure</option>
+                    <option>Parking lot</option>
+                    <option>Street parking</option>
+                </select>
+
+                <label for="durationFilter">Duration</label>
+                <select id="durationFilter">
+                    <option>Any duration</option>
+                    <option>Less than 1 hour</option>
+                    <option>1-2 hours</option>
+                    <option>More than 2 hours</option>
+                </select>
+
+                <label class="checkbox-option">
+                    <input type="checkbox" id="evFilter">
+                    EV Charging Available
+                </label>
+
+                <label class="checkbox-option">
+                    <input type="checkbox" id="accessibilityFilter">
+                    Accessible Parking
+                </label>
+
+                <label for="flexibilityFilter">Flexibility</label>
+                <select id="flexibilityFilter">
+                    <option>Any flexibility</option>
+                    <option>Flexible parking</option>
+                    <option>Reserved parking</option>
+                </select>
+
+                <label for="entryFilter">Entry</label>
+                <select id="entryFilter">
+                    <option>Any entry type</option>
+                    <option>Open entry</option>
+                    <option>Permit required</option>
+                </select>
+
+                <button id="applyFilters" type ="button">
+                    Apply Filters
+                </button>
             </div>
+          </div>
 
+        
             <div class="map-container" id="mapContainer">
                 <button class="zoom-button zoom-in" onclick = "zoomIn()">+</button>
                 <button class="zoom-button zoom-out" onclick = "zoomOut()">-</button>
@@ -76,6 +142,18 @@
                         P
                         <span class = "parking-tooltip3">Parking Structure 3</span>
                     </button>
+
+                    <!--Filter Option-->
+                    <button
+                        id="filteredLocation"
+                        class="filtered-location"
+                        type="button"
+                        hidden
+                        title="Filtered Location"
+                        onclick="window.location.href='./Parking/FilterParking.html'">
+                    P 
+                    <span>Your Filtered Location</span>
+                </button>
                 </div>
 	    </div>
         </section>
@@ -99,7 +177,8 @@
                 event.target.closest(".zoom-button") ||
                 event.target.closest(".parking-icon") ||
                 event.target.closest(".parking-icon2") ||
-                event.target.closest(".parking-icon3") 
+                event.target.closest(".parking-icon3")  ||
+                event.target.closest(".filtered-location")
                 ) {
                     return;
                 }
@@ -175,27 +254,42 @@
             //Filter Button
             const filterButton=document.getElementById("filterButton");
             const filterMenu=document.getElementById("filterMenu");
-            const filterOption=document.querySelectorAll("[data-filter]");
-            const parkingLocations=
-                document.querySelectorAll(".parking-location");
+            const applyFilters=document.getElementById("applyFilters");
+            const filteredLocation=document.getElementById("filteredLocation");
 
-            filterButton.addEventListener("click", function() {
-                filterMenu.hidden=!filterMenu.hidden;
+            filterButton.addEventListener("click", function () {
+                filterMenu.hidden = !filterMenu.hidden;
             });
 
-            filterOption.forEach(function (option) {
-                option.addEventListener("click", function() {
-                    const selectedFilter=option.dataset.filter;
+            applyFilters.addEventListener("click", function() {
+                const selectedDistance=document.getElementById("distanceFilter").value;
+                const selectedLocation=document.getElementById("locationFilter").value;
+                const selectedTime=document.getElementById("timeFilter").value;
+                const selectedParkingType=document.getElementById("parkingType").value;
+                const selectedDuration=document.getElementById("durationFilter").value;
+                const wantsEVCharging=document.getElementById("evFilter").checked;
+                const wantsAccessibility=document.getElementById("accessibilityFilter").checked;
+                const selectedFlexibility=document.getElementById("flexibilityFilter").value;
+                const selectedEntry=document.getElementById("entryFilter").value;
+                
 
-                    parkingLocations.forEach(function (location) {
-                        location.hidden = 
-                            selectedFilter !== "all" &&
-                            location.dataset.location !== selectedFilter;
-                    });
+                const reasonableSpots = [
+                    {left: "45%", top: "28%"},
+                    {left: "52%", top: "38%"},
+                    {left: "38%", top: "48%"},
+                    {left: "60%", top: "55%"},
+                    {left: "48%", top: "76%"},
+                ];
 
-                    filterMenu.hidden=true;
-                });
+                const selectedSpot=reasonableSpots[Math.floor(Math.random()*reasonableSpots.length)];
+
+                filteredLocation.style.left=selectedSpot.left;
+                filteredLocation.style.top=selectedSpot.top;
+                filteredLocation.hidden=false;
+
+                filterMenu.hidden=true;
             });
+
             </script>
     </body>
     </html>
