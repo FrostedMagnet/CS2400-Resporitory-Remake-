@@ -6,13 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Nearby Parking | Bronco Parking</title>
-
     <link rel="stylesheet" href="style.css">
 
     <script src="authorization.js"></script>
-    <script>
-        Auth.require();
-    </script>
+    <script>Auth.require();</script>
 </head>
 
 <body>
@@ -25,6 +22,7 @@
                 <p>Here are the closest lots and structures.</p>
             </div>
 
+	    <!-- Filter & Sort Buttons -->
             <div style="display: flex; gap: .5rem;">
 
                 <!-- Filter Dropdown -->
@@ -64,7 +62,7 @@
                 <!-- Sorting Dropdown -->
                 <div class="filter-wrap">
                     <button class="btn btn-ghost" id="sortBtn" type="button">
-                        Sort by
+			Sort by
                     </button>
 
                     <div class="filter-menu" id="sortMenu" hidden>
@@ -74,7 +72,6 @@
                         <button type="button" data-sort="3">Walking time</button>
                     </div>
                 </div>
-
             </div>
         </section>
 
@@ -90,16 +87,14 @@
                         <th>Live map</th>
                     </tr>
                 </thead>
-
                 <tbody id="rows"></tbody>
             </table>
         </section>
-
     </div>
 
     <script>
         // Initialize the navigation bar
-        Auth.topbar(true);
+ //       Auth.topbar(true);
 
         // Parking lot data:
         // [Name, Available Spaces, Distance in Feet, Walking Time in Minutes]

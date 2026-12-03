@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,13 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Parking Structure | Bronco Parking</title>
-
     <link rel="stylesheet" href="style.css">
 
     <script src="authorization.js"></script>
-    <script>
-        Auth.require();
-    </script>
+    <script>Auth.require();</script>
 </head>
 
 <body>
@@ -23,20 +19,17 @@
             <h1>Parking Structure</h1>
             <p>Live space availability.</p>
 
+	    <!-- Available Spaces & Estimated Parking Time -->
             <div class="stats">
-
-                <!-- Available Parking Spaces -->
                 <div class="stat">
                     <b id="available_spaces">0</b>
                     <span>Available spaces</span>
                 </div>
 
-                <!-- Estimated Parking Time -->
                 <div class="stat">
                     <b>&lt; 1 min</b>
                     <span>Estimated time to park</span>
-                </div>
-
+		</div>
             </div>
         </section>
 
@@ -62,7 +55,7 @@
 
     <script>
         // Initialize the navigation bar
-        Auth.topbar(true);
+        //Auth.topbar(true);
 
         // Tracks the number of available parking spaces
         let avail = 0;
