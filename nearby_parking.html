@@ -13,8 +13,16 @@
 
 <body class="nearby-parking">
 	<section class="nearby-lots-header">
-		
-	        <h1>You selected: x</h1>
+		<a href="./MainApplication.html" class="button button--home">Home</a>	
+	
+		<button class="button button--filter" type="button">Filter</button>
+                <div class="button--filter-menu" hidden>
+                    <button class="button" type="button" data-filter="name">Name (A-Z)</button>
+                    <button class="button" type="button" data-filter="available-spaces">Avaialable Spaces</button>
+                    <button class="button" type="button" data-filter="distance">Distance</button>
+                </div>
+
+		<h1>You selected: x</h1>
 	        <p>Here are some nearby lots:</p>
 	</section>
 
@@ -61,5 +69,32 @@
                 </tr>
 	    </table>
     </section>
+
+
+
+    <script>
+	    const filterButton=document.querySelector(".button--filter");
+            const filterMenu=document.querySelector(".button--filter-menu");
+            const filterOption=document.querySelectorAll("[data-filter]");
+
+	    filterButton.addEventListener("click", function() {
+                filterMenu.hidden=!filterMenu.hidden;
+            });
+
+            filterOption.forEach(function (option) {
+                option.addEventListener("click", function() {
+                    const selectedFilter=option.dataset.filter;
+
+                    parkingLocations.forEach(function (location) {
+                        location.hidden =
+                            selectedFilter !== "all" &&
+                            location.dataset.location !== selectedFilter;
+                    });
+
+                    filterMenu.hidden=true;
+                });
+            });
+    </script>
+
 </body>
 </html>
