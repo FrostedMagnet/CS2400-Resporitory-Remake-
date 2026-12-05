@@ -10,7 +10,6 @@
 
     <script src="authorization.js"></script>
 
-    <script>Auth.require();</script>
 </head>
 
 <body>
@@ -186,11 +185,23 @@
 
     </dialog>
 
+    <dialog id="buildingDialog" class="modal" aria-labelledby="bldgTitle">
+        <h2 id="bldgTitle"></h2>
+
+        <p class="near-label">Nearest parking structure</p>
+        <ul class="near-list" id="nearestList"></ul>
+
+        <p class="near-label">Other nearby options</p>
+        <ul class="near-list" id="nearList"></ul>
+
+        <div class="actions">
+            <a class="btn btn-green" href="nearby_parking.html">View all</a>
+            <button class="btn btn-outline" id="bldgClose" type="button">Close</button>
+        </div>
+    </dialog>
 
     <!-- JavaScript functionality -->
     <script>
-        // Initialize navigation bar
-	//Auth.topbar();
 
         // Map coordinates for buildings, parking structures, and lots
         const buildings = [
@@ -231,8 +242,8 @@
                     data-name="${n.toLowerCase()}"
                     style="top:${t}%;left:${l}%"
                     type="button"
-                    onclick="location.href='nearby_parking.html'"
-                >
+                        data-t="${t}" data-l="${l}"
+                    >
                     ${s}
                     <span class="tip">${n}</span>
                 </button>`
@@ -270,6 +281,47 @@
                 </button>`
             )
         );
+
+        // Building popup: nearest parking structure plus other nearby options
+        const parkingAreas = [
+            ...structures.map(([n, t, l]) => ({ n, t, l, kind: 'Parking structure' })),
+            ...lots.map(([n, t, l]) => ({ n, t, l, kind: 'Parking lot' }))
+    ];
+        const bdlg = document.getElementById('buildingDialog');
+
+        function parkingItem(a, label) {
+    // parking-lot.html reads ?id= as its available-space count
+            const id = Math.floor(Math.random() * 13);
+                return `<li><a href="parking-lot.html?id=${id}">
+        
+                    <span><b>${a.n}</b><small>${a.kind}</small></span>
+        
+                    <span>${label}</span></a></li>`;
+}
+
+        icons.addEventListener('click', e => {
+            const b = e.target.closest('.building-icon');
+        if (!b) return;
+
+    const t = +b.dataset.t, l = +b.dataset.l;
+    const sorted = parkingAreas
+        .map(a => ({ ...a, d: Math.hypot(a.t - t, a.l - l) }))
+        .sort((x, y) => x.d - y.d);
+
+    const nearest = sorted.find(a => a.kind === 'Parking structure');
+    const others = sorted.filter(a => a !== nearest).slice(0, 3);
+
+    bldgTitle.textContent = b.querySelector('.tip').textContent;
+    nearestList.innerHTML = parkingItem(nearest, 'Closest');
+    nearList.innerHTML = others
+        .map((a, i) => parkingItem(a, i === 0 ? 'Short walk' : 'A bit further'))
+        .join('');
+
+    bdlg.showModal();
+});
+
+bldgClose.addEventListener('click', () => bdlg.close());
+bdlg.addEventListener('click', e => { if (e.target === bdlg) bdlg.close(); });
 
         // Parking popup
         const dlg = document.getElementById('parkingDialog');

@@ -1103,3 +1103,42 @@ table.lots td {
         padding: var(--s4);
     }
 }
+    .modal { 
+        width: min(26rem, calc(100% - 2rem)); padding: var(--s6); border: 0; border-radius: 16px; box-shadow: 0 10px 40px #0005; color: var(--ink); 
+    }
+
+.modal::backdrop { 
+    background: #0f2f5799; 
+    }
+
+.modal p { 
+    color: var(--mute); 
+    }
+
+.near-label {
+    margin: var(--s4) 0 var(--s2); font-size: .85rem; font-weight: 600; color: var(--mute); 
+    }
+
+    .near-list { 
+    list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s2); 
+}
+
+.near-list a { 
+    display: flex; justify-content: space-between; align-items: center; gap: var(--s4); padding: var(--s3) var(--s4); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); text-decoration: none; 
+}
+
+.near-list a:hover, .near-list a:focus-visible { 
+    background: #eaf4ef; border-color: var(--green); 
+}
+
+.near-list small { 
+    display: block; color: var(--mute); font-size: .8rem; 
+}
+
+.near-list a > span:last-child { 
+    color: var(--mute); font-size: .9rem; white-space: nowrap; 
+}
+
+.modal .actions { 
+    margin-top: var(--s5); 
+}
