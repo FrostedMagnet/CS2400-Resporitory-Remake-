@@ -168,7 +168,7 @@
             <a
                 class="btn btn-green"
                 id="dlgLink"
-                href="parking-lot.html"
+		href="#"	
             >
                 View
             </a>
@@ -282,6 +282,7 @@
             )
         );
 
+
         // Building popup: nearest parking structure plus other nearby options
         const parkingAreas = [
             ...structures.map(([n, t, l]) => ({ n, t, l, kind: 'Parking structure' })),
@@ -323,36 +324,36 @@
 bldgClose.addEventListener('click', () => bdlg.close());
 bdlg.addEventListener('click', e => { if (e.target === bdlg) bdlg.close(); });
 
-        // Parking popup
-        const dlg = document.getElementById('parkingDialog');
+
+
+
+
+	// retreive/link html buttons
+	const dlg = document.getElementById('parkingDialog');
+	const dlgLink = document.getElementById('dlgLink')
+
 
         // Detect clicks on parking icons
         icons.addEventListener('click', e => {
-
             const b = e.target.closest('.parking-icon');
-
             if (!b) return;
 
+	    // add available spaces tracking tag to url
+            const directSpaces = Math.floor(Math.random() * 13);
+	    dlgLink.href = `./parking-lot.html?id=${directSpaces}`;
+
             dlgTitle.textContent = b.querySelector('.tip').textContent;
-
             dlg.showModal();
-
         });
-
-
+	
         // Close popup using close button
         dlgClose.addEventListener('click', () => dlg.close());
 
 
         // Close popup when clicking outside its content
         dlg.addEventListener('click', e => {
-
-            if (e.target === dlg) {
-                dlg.close();
-            }
-
+            if (e.target === dlg) { dlg.close() }
         }); 
-
 
 
         // Map pan and zoom
