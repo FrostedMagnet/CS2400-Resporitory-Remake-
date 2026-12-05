@@ -153,9 +153,7 @@
     </div>
 
 
-<!-- a bit outside class scope, is it necessary?
-	<!-- Parking information dialog->
-    
+    <!-- Parking information dialog-->
     <dialog
         id="parkingDialog"
         class="modal"
@@ -187,8 +185,6 @@
         </div>
 
     </dialog>
-    -->
-
 
 
     <!-- JavaScript functionality -->
@@ -275,17 +271,13 @@
             )
         );
 
-
-/***** 
-a bit outside class scope, is it necessary?
-
         // Parking popup
         const dlg = document.getElementById('parkingDialog');
 
         // Detect clicks on parking icons
         icons.addEventListener('click', e => {
 
-            const b = ev.target.closest('.parking-icon');
+            const b = e.target.closest('.parking-icon');
 
             if (!b) return;
 
@@ -308,10 +300,6 @@ a bit outside class scope, is it necessary?
             }
 
         }); 
-
-
-
-******/
 
 
 
