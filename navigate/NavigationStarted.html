@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Navigation Started | Bronco Parking</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="authorization.js"></script>
+
+    <script>
+        Auth.require();
+    </script>
+</head>
+
+<body>
+
+    <!-- Main page content -->
+    <div class="page">
+
+        <!-- Navigation status -->
+        <section class="hero">
+
+            <h1>Navigation started</h1>
+
+            <p>
+                Follow the blue route to your assigned parking space.
+            </p>
+
+        </section>
+
+        <!-- Navigation map -->
+        <section class="navigation-map">
+
+            <!-- Campus map image -->
+            <img
+                src="./images/campus_map"
+                alt="Cal Poly Pomona campus map"
+            >
+
+            <!-- Starting location -->
+            <div class="start-marker">
+                A
+            </div>
+
+            <!-- Destination parking space -->
+            <div class="destination-marker">
+                P
+            </div>
+
+            <!-- Route displayed on the map -->
+            <svg
+                class="route"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+            >
+                <polyline
+                    points="25,70 35,65 45,55 55,60 65,68 70,72"
+                ></polyline>
+            </svg>
+
+            <!-- Vehicle marker -->
+            <div class="route-car" aria-hidden="true">
+                🚗
+            </div>
+
+        </section>
+
+        <!-- Navigation controls -->
+        <p class="actions" style="margin-top:1.25rem">
+
+            <a class="btn btn-red" href="AvailableSpace.html">
+                Cancel navigation
+            </a>
+
+        </p>
+
+    </div>
+
+    <!-- Initialize navigation bar -->
+    <script>
+        Auth.topbar(true);
+    </script>
+
+</body>
+</html>

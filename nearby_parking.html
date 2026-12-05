@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Nearby Parking | Bronco Parking</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="authorization.js"></script>
+    <script>Auth.require();</script>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- Page Heading and Controls -->
+        <section class="hero head-row">
+            <div>
+                <h1>Parking near your building</h1>
+                <p>Here are the closest lots and structures.</p>
+            </div>
+
+	    <!-- Filter & Sort Buttons -->
+            <div style="display: flex; gap: .5rem;">
+
+                <!-- Filter Dropdown -->
+                <div class="filter-wrap">
+                    <button class="btn btn-ghost" id="filterBtn" type="button">
+                        Filter
+                        <span class="filter-count" id="filterCount" hidden></span>
+                    </button>
+
+                    <div class="filter-menu filter-panel" id="filterMenu" hidden>
+                        <h4>Only show lots that are</h4>
+
+                        <label class="switch">
+                            30+ spaces available
+                            <input type="checkbox" role="switch" id="fSpaces">
+                            <span class="track"></span>
+                        </label>
+
+                        <label class="switch">
+                            Within 1,000 ft
+                            <input type="checkbox" role="switch" id="fDist">
+                            <span class="track"></span>
+                        </label>
+
+                        <label class="switch">
+                            Under 5 min walk
+                            <input type="checkbox" role="switch" id="fTime">
+                            <span class="track"></span>
+                        </label>
+
+                        <button type="button" class="reset" id="resetFilters">
+                            Reset filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sorting Dropdown -->
+                <div class="filter-wrap">
+                    <button class="btn btn-ghost" id="sortBtn" type="button">
+			Sort by
+                    </button>
+
+                    <div class="filter-menu" id="sortMenu" hidden>
+                        <button type="button" data-sort="0">Name (A–Z)</button>
+                        <button type="button" data-sort="1">Available spaces</button>
+                        <button type="button" data-sort="2">Distance</button>
+                        <button type="button" data-sort="3">Walking time</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nearby Parking Results Table -->
+        <section class="card table-wrap">
+            <table class="lots">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Available spaces</th>
+                        <th>Distance (ft)</th>
+                        <th>Walk (min)</th>
+                        <th>Live map</th>
+                    </tr>
+                </thead>
+                <tbody id="rows"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <script>
+        // Initialize the navigation bar
+ //       Auth.topbar(true);
+
+
+	let avail_spaces = [];
+	for (let i = 0; i < 4; i++) {
+		avail_spaces.push(Math.floor(Math.random() * 13));
+	}
+
+        // Parking lot data:
+        // [Name, Available Spaces, Distance in Feet, Walking Time in Minutes]
+        const lots = [
+            ['Lot J', avail_spaces[0], 500, 2.5],
+            ['Lot M', avail_spaces[1], 750, 4],
+            ['Structure 1', avail_spaces[2], 50, 0.5],
+            ['Lot P', avail_spaces[3], 1200, 6]
+        ];
+
+        // Stores the currently selected sorting option
+        let sortKey = null;
+
+        // References to the filter checkboxes
+        const checks = [fSpaces, fDist, fTime];
+
+        // Display parking lots based on the selected filters and sorting option
+        function render() {
+
+            // Filter parking lots according to the selected checkboxes
+            let list = lots.filter(l =>
+                (!fSpaces.checked || l[1] >= 30) &&
+                (!fDist.checked || l[2] <= 1000) &&
+                (!fTime.checked || l[3] < 5)
+            );
+
+            // Sort the parking lot results if a sorting option is selected
+            if (sortKey !== null) {
+                list = [...list].sort((a, c) =>
+                    sortKey === 0
+                        ? a[0].localeCompare(c[0])
+                        : sortKey === 1
+                            ? c[1] - a[1]
+                            : a[sortKey] - c[sortKey]
+                );
+            }
+
+            // Generate the table rows
+            rows.innerHTML = list.length
+                ? list.map(l => `
+                    <tr>
+                        <td>${l[0]}</td>
+                        <td>${l[1]}</td>
+                        <td>${l[2]}</td>
+                        <td>${l[3] < 1 ? '< 1' : l[3]}</td>
+                        <td>
+			    <a class="btn" href="parking-lot.html?id=${l[1]}">
+                                View parking
+                            </a>
+                        </td>
+                    </tr>
+                `).join('')
+
+                // Display a message when no parking lots match the filters
+                : `
+                    <tr>
+                        <td colspan="5" class="empty">
+                            No lots match these filters. Turn a switch off to see more.
+                        </td>
+                    </tr>
+                `;
+
+            // Update the number displayed on the Filter button
+            const on = checks.filter(c => c.checked).length;
+
+            filterCount.textContent = on;
+            filterCount.hidden = on === 0;
+        }
+
+        // Display the initial parking lot list
+        render();
+
+        // Re-render the table whenever a filter checkbox changes
+        checks.forEach(c =>
+            c.addEventListener('change', render)
+        );
+
+        // Reset all filters
+        resetFilters.onclick = () => {
+            checks.forEach(c => c.checked = false);
+            render();
+        };
+
+        // Open or close the filter dropdown
+        filterBtn.onclick = () => {
+            filterMenu.hidden = !filterMenu.hidden;
+            sortMenu.hidden = true;
+        };
+
+        // Open or close the sorting dropdown
+        sortBtn.onclick = () => {
+            sortMenu.hidden = !sortMenu.hidden;
+            filterMenu.hidden = true;
+        };
+
+        // Apply the selected sorting option
+        sortMenu.querySelectorAll('[data-sort]').forEach(b =>
+            b.onclick = () => {
+                sortKey = +b.dataset.sort;
+                render();
+                sortMenu.hidden = true;
+            }
+        );
+
+        // Close dropdown menus when clicking outside their containers
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.filter-wrap')) {
+                filterMenu.hidden = true;
+                sortMenu.hidden = true;
+            }
+        });
+    </script>
+</body>
+</html>

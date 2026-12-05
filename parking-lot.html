@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Structure | Bronco Parking</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="authorization.js"></script>
+    <script>Auth.require();</script>
+</head>
+
+<body>
+    <div class="page">
+
+        <!-- Parking Structure Heading and Statistics -->
+        <section class="hero">
+            <h1>Parking Structure</h1>
+            <p>Live space availability.</p>
+
+	    <!-- Available Spaces & Estimated Parking Time -->
+            <div class="stats">
+                <div class="stat">
+                    <b id="available_spaces">0</b>
+                    <span>Available spaces</span>
+                </div>
+
+                <div class="stat">
+                    <b>&lt; 1 min</b>
+                    <span>Estimated time to park</span>
+		</div>
+            </div>
+        </section>
+
+        <!-- Parking Structure Visualization -->
+        <section class="card">
+            <div class="lot-visual" id="lot"></div>
+
+            <!-- Parking Availability Legend -->
+            <p class="legend">
+                <span>
+                    <i class="dot" style="background: var(--green)"></i>
+                    Available (select to navigate)
+                </span>
+
+                <span>
+                    <i class="dot" style="background: var(--red)"></i>
+                    Occupied
+                </span>
+            </p>
+        </section>
+
+    </div>
+
+    <script>
+	// Initialize the navigation bar
+        //Auth.topbar(true);
+
+	// Retrieve available spaces
+	const urlParams = new URLSearchParams(window.location.search);
+    	const avail = parseInt(urlParams.get('id'), 10);
+	
+	// Create a randomized array of 12 (to randomize the lot)
+	const randomizedArray = Array.from({ length: 12 }, (_, i) => i)
+                               .sort(() => Math.random() - 0.5);
+
+	// Generate 12 icons
+        for (let i = 0; i < 12; i++) {
+            // Create the individual parking space container
+            const space = document.createElement('div');
+            space.className = 'parking-space';
+
+	    // Create the status indicator for the parking space
+            const s = document.createElement('span');
+
+            // Generate available spaces 
+	    if (randomizedArray[i] < avail) {
+                s.className = 'space-status available';
+                s.textContent = '✓';
+
+                // Tooltip displayed when hovering over the space
+                s.dataset.tooltip = 'Available. Select to navigate';
+
+                // Make the available space accessible as a button
+                s.setAttribute('role', 'button');
+                s.tabIndex = 0;
+                s.setAttribute('aria-label', 'Available parking space');
+
+                // Navigate to the available parking page
+                const go = () => location.href = 'AvailableSpace.html';
+
+                // Navigate when the available space is clicked
+                s.onclick = go;
+
+                // Allow keyboard navigation using Enter
+                s.onkeydown = e => {
+                    if (e.key === 'Enter') go();
+                };
+
+            } else {
+
+                // Occupied parking space
+                space.insertAdjacentHTML(
+                    'beforeend',
+                    '<span class="car-icon" data-tooltip="Car is parked">🚗</span>'
+                );
+
+                s.className = 'space-status occupied';
+                s.textContent = '×';
+                s.dataset.tooltip = 'Occupied';
+
+                s.setAttribute('aria-label', 'Occupied parking space');
+            }
+
+            // Add the status indicator to the parking space
+            space.appendChild(s);
+
+            // Add the completed parking space to the visualization
+            lot.appendChild(space);
+        }
+
+        // Display the total number of available spaces
+        available_spaces.textContent = avail;
+    </script>
+</body>
+</html>

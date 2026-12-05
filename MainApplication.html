@@ -1,165 +1,448 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>User Page</title>
-        <link rel="stylesheet" href="style.css">
-    </head>
 
-    <body>
-        <section class = "welcome section">
-            <h1>Welcome Bronco Users</h1>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-            <p>Find Parking Locations around the Cal Poly Pomona Campus.
-                Hover over the parking icons to learn more about the parking Locations.
-                Click on the parking icons to learn more about the parking Location.
-            </p>
+    <title>Campus Map | Bronco Parking</title>
+    <link rel="stylesheet" href="style.css">
+
+    <script src="authorization.js"></script>
+
+    <script>Auth.require();</script>
+</head>
+
+<body>
+    <!-- Main page content -->
+    <div class="page">
+
+        <!-- Welcome section -->
+        <section class="hero">
+            <h1>Welcome, Bronco</h1>
+            <p>Select a building to find parking nearby.</p>
         </section>
-        
-        <section class = "parking-section">
-            <h2>Campus Parking Map</h2>
 
-            <div class = "map-container" id = "mapContainer">
-                <button class = "zoom-button zoom-in" onclick = "zoomIn()">+</button>
-                <button class = "zoom-button zoom-out" onclick = "zoomOut()">-</button>
-            
-                <div class = "map-content" id = "mapContent">
-                    <img
-                        src="cpp campus map.png"
-                        alt="Cal Poly Pomona Campus Map"
-                    >
-                    
-                    <!--The Parking Icon 1--> 
-                    <button
-                        class="parking-icon parking-one"
-                        type="button"
-                        onclick="window.location.href='./Parking/Parking1.html'"
+        <!-- Main layout -->
+        <div class="layout">
+
+	    <!-- Left sidebar -->
+            <aside class="sidebar">
+
+                <!-- Search and filter (top card) -->
+                <div class="card">
+                    <div class="search-row">
+                        <input
+                            type="search"
+                            id="search"
+                            placeholder="Search buildings"
+                            aria-label="Search buildings"
                         >
-                        P 
-                    
-                        <span class = "parking-tooltip">
-                            Parking Structure 1
-                        </span>
-                    </button>
 
-                    <!--The Parking Icon 2-->
-                    <button 
-                    class = "parking-icon2 parking-two" 
-                    type = "button"
-                    onclick="window.location.href='./Parking/Parking2.html'"
-                    >
-                        P 
+                        <!-- Entire filter class -->
+                        <div class="filter-wrap">
+			    <!-- Main filter button -->
+                            <button
+                                class="btn btn-outline"
+                                id="filterBtn"
+                                type="button"
+                                aria-expanded="false"
+                            >
+                                Filter
+                                <span
+                                    class="filter-count"
+                                    id="filterCount"
+                                    hidden
+                                ></span>
+                            </button>
 
-                        <span class = "parking-tooltip2">
-                            Parking Structure 2 
-                        </span>
-                    </button>
+			    <!-- Filter dropdown & switches -->
+                            <div class="filter-menu filter-panel" id="filterMenu" hidden>
+                                <h4>Show on map</h4>
 
-                    <!--The Parking Icon 3-->
-                    <button 
-                    class = "parking-icon3 parking-three" 
-                    type = "button"
-                    onclick="window.location.href='./Parking/Parking3.html'"
-                    >
-                        P 
+                                <!-- Parking structure filter -->
+                                <label class="switch">
+                                    Parking structures
+                                    <input
+                                        type="checkbox"
+                                        role="switch"
+                                        data-filter="structure"
+                                        checked
+                                    >
+                                    <span class="track"></span>
+                                </label>
 
-                        <span class = "parking-tooltip3">
-                            Parking Structure 3
-                        </span>
-                    </button>
+                                <!-- Parking lot filter -->
+                                <label class="switch">
+                                    Parking lots
+                                    <input
+                                        type="checkbox"
+                                        role="switch"
+                                        data-filter="lot"
+                                        checked
+                                    >
+                                    <span class="track"></span>
+                                </label>
+
+                                <!-- Building filter -->
+                                <label class="switch">
+                                    Buildings
+                                    <input
+                                        type="checkbox"
+                                        role="switch"
+                                        data-filter="building"
+                                        checked
+                                    >
+                                    <span class="track"></span>
+                                </label>
+
+                                <button type="button" class="reset" id="resetFilters">
+                                    Reset filters
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
                 </div>
-            </div>
-        </section>
 
-       <script>
-            const mapContainer = document.getElementById("mapContainer");
-            const mapContent = document.getElementById("mapContent");
+                <!-- Popular buildings (bottom card) -->
+                <div class="card recommended">
+                    <h3>Popular buildings</h3>
+                    <ul>
+                        <li>Library</li>
+                        <li>Building 8: College of Science</li>
+                        <li>Building 9: College of Engineering</li>
+                        <li>Building 42</li>
+                    </ul>
+                </div>
+            </aside>
 
-            let isDragging = false;
-            let dragStartX = 0; 
-            let dragStartY = 0;
-            let startingMapX = 0;
-            let startingMapY = 0;
+            <!-- Campus map -->
+            <section>
+                <div class="map-container" id="mapContainer">
 
-            let mapX = 0;
-            let mapY = 0;
-            let zoomLevel = 1;
+                    <!-- Zoom controls -->
+                    <button
+                        class="zoom-button zoom-in"
+                        type="button"
+                        aria-label="Zoom in"
+                        onclick="zoomIn()"
+                    >
+                        +
+                    </button>
 
-            mapContainer.addEventListener("pointerdown", function(event) {
-                if (
-                event.target.closest(".zoom-button") ||
-                event.target.closest(".parking-icon") ||
-                event.target.closest(".parking-icon2") ||
-                event.target.closest(".parking-icon3") 
-                ) {
-                    return;
-                }
+                    <button
+                        class="zoom-button zoom-out"
+                        type="button"
+                        aria-label="Zoom out"
+                        onclick="zoomOut()"
+		    >
+                        −
+                    </button>
 
-                event.preventDefault();
+                    <!-- Map itself -->
+                    <div class="map-content" id="mapContent">
+                        <img src="./images/campus_map" alt="Cal Poly Pomona campus map">
 
-                isDragging = true;
+                        <!-- Icons generated in javascript -->
+                        <div id="icons"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
 
-                dragStartX = event.clientX;
-                dragStartY = event.clientY;
 
-                startingMapX = mapX;
-                startingMapY = mapY;
+    <!-- Parking information dialog-->
+    <dialog
+        id="parkingDialog"
+        class="modal"
+        aria-labelledby="dlgTitle"
+    >
 
-                mapContainer.setPointerCapture(event.pointerId);
-                mapContainer.classList.add("dragging");
+        <h2 id="dlgTitle"></h2>
+
+        <p id="dlgDesc"></p>
+
+        <div class="actions">
+
+            <a
+                class="btn btn-green"
+                id="dlgLink"
+                href="parking-lot.html"
+            >
+                View
+            </a>
+
+            <button
+                class="btn btn-outline"
+                id="dlgClose"
+                type="button"
+            >
+                Close
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- JavaScript functionality -->
+    <script>
+        // Initialize navigation bar
+	//Auth.topbar();
+
+        // Map coordinates for buildings, parking structures, and lots
+        const buildings = [
+            ['B1', 'Building 1', 26, 32.5],
+            ['B3', 'Building 3: College of Science Laboratory', 35, 29],
+            ['B4', 'Building 4: Biotechnology Building', 40, 30],
+            ['B5', 'Building 5: College of Letters, Arts, and Social Sciences', 38.5, 33],
+            ['B6', 'Building 6: College of Education and Integrative Studies', 34, 37.5],
+            ['B8', 'Building 8: College of Science', 33, 31.5],
+            ['B9', 'Building 9: College of Engineering', 29, 39],
+            ['B15', 'Building 15: Library', 38, 41.5],
+            ['B94', 'Building 94: University Office Building', 29, 36],
+            ['B97', 'Building 97: Campus Center', 39, 36]
+        ];
+        const structures = [
+            ['Parking Structure 1', 72, 70],
+            ['Parking Structure 2', 9, 55],
+            ['Parking Structure 3', 35, 20]
+        ];
+        const lots = [
+            ['Lot J', 48, 22],
+            ['Lot M', 62, 40],
+            ['Lot P', 20, 75]
+        ];
+
+
+	// Retreive <div> location in html to inject buttons
+        const icons = document.getElementById('icons');
+
+	// Use array lists to generate icons
+	// for buildings, structures, and lots
+        buildings.forEach(([s, n, t, l]) =>
+            icons.insertAdjacentHTML(
+                'beforeend',
+                `<button
+                    class="building-icon"
+                    data-type="building"
+                    data-name="${n.toLowerCase()}"
+                    style="top:${t}%;left:${l}%"
+                    type="button"
+                    onclick="location.href='nearby_parking.html'"
+                >
+                    ${s}
+                    <span class="tip">${n}</span>
+                </button>`
+            )
+        );
+
+        structures.forEach(([n, t, l]) =>
+            icons.insertAdjacentHTML(
+                'beforeend',
+                `<button
+                    class="parking-icon"
+                    data-type="structure"
+                    data-name="${n.toLowerCase()}"
+                    style="top:${t}%;left:${l}%"
+                    type="button"
+                >
+                    P
+                    <span class="tip">${n}</span>
+                </button>`
+            )
+        );
+
+	lots.forEach(([n, t, l]) =>
+            icons.insertAdjacentHTML(
+                'beforeend',
+                `<button
+                    class="parking-icon lot-icon"
+                    data-type="lot"
+                    data-name="${n.toLowerCase()}"
+                    style="top:${t}%;left:${l}%"
+                    type="button"
+                >
+                    P
+                    <span class="tip">${n}</span>
+                </button>`
+            )
+        );
+
+        // Parking popup
+        const dlg = document.getElementById('parkingDialog');
+
+        // Detect clicks on parking icons
+        icons.addEventListener('click', e => {
+
+            const b = e.target.closest('.parking-icon');
+
+            if (!b) return;
+
+            dlgTitle.textContent = b.querySelector('.tip').textContent;
+
+            dlg.showModal();
+
+        });
+
+
+        // Close popup using close button
+        dlgClose.addEventListener('click', () => dlg.close());
+
+
+        // Close popup when clicking outside its content
+        dlg.addEventListener('click', e => {
+
+            if (e.target === dlg) {
+                dlg.close();
+            }
+
+        }); 
+
+
+
+        // Map pan and zoom
+        const mapContainer = document.getElementById('mapContainer');
+        const mapContent = document.getElementById('mapContent');
+
+        // Map movement variables
+        let dragging = false;
+        let zoom = 1;
+
+	let sx = 0;
+        let sy = 0;
+        let bx = 0;
+        let by = 0;
+        let mapX = 0;
+        let mapY = 0;
+
+        // Start dragging the map
+        mapContainer.addEventListener('pointerdown', e => {
+            if (e.target.closest('.building-icon, .parking-icon, .zoom-button')) {
+                return;
+            }
+
+            e.preventDefault();
+            dragging = true;
+
+            sx = e.clientX;
+            sy = e.clientY;
+            bx = mapX;
+            by = mapY;
+
+            mapContainer.setPointerCapture(e.pointerId);
+            mapContainer.classList.add('dragging');
+        });
+
+        // Move the map while dragging
+        mapContainer.addEventListener('pointermove', e => {
+            if (!dragging) return;
+
+            mapX = bx + e.clientX - sx;
+            mapY = by + e.clientY - sy;
+            updateMap();
+        });
+
+        // Stop dragging
+        function stop(e) {
+            dragging = false;
+            mapContainer.releasePointerCapture?.(e.pointerId);
+            mapContainer.classList.remove('dragging');
+        };
+        mapContainer.addEventListener('pointerup', stop);
+        mapContainer.addEventListener('pointercancel', stop);
+
+        // Zoom in
+        function zoomIn() {
+            zoom = Math.min(3, zoom + 0.2);
+            updateMap();
+        }
+
+        // Zoom out
+        function zoomOut() {
+            zoom = Math.max(1, zoom - 0.2);
+            updateMap();
+        }
+
+        // Update map position and scale
+        function updateMap() {
+            const w = mapContainer.clientWidth;
+            const h = mapContainer.clientHeight;
+
+            mapX = Math.max(
+		    Math.min(0, w - (w * zoom)), 
+		    Math.min(mapX, 0)
+	    );
+	    mapY = Math.max(
+                Math.min(0, h - (h * zoom)),
+                Math.min(mapY, 0)
+            );
+
+            mapContent.style.transform =
+                `translate(${mapX}px, ${mapY}px) scale(${zoom})`;
+        }
+
+        const switches = [
+            ...filterMenu.querySelectorAll('input[data-filter]')
+        ];
+
+        // Apply search and filter settings
+        function applyFilters() {
+            const q = search.value.trim().toLowerCase();
+            const on = {};
+
+            switches.forEach(s => {
+                on[s.dataset.filter] = s.checked;
             });
 
-            mapContainer.addEventListener("pointermove", function(event) {
-                if(!isDragging)return;
-
-                const distanceX = event.clientX - dragStartX;
-                const distanceY = event.clientY - dragStartY;
-
-                mapX = startingMapX + distanceX;
-                mapY = startingMapY + distanceY;
-
-                updateMap();
+            // Show or hide map icons
+            document.querySelectorAll('#icons [data-type]').forEach(el => {
+                el.hidden = !(
+                    on[el.dataset.type] &&
+                    el.dataset.name.includes(q)
+                );
             });
 
-            mapContainer.addEventListener("pointerup", stopDragging);
-            mapContainer.addEventListener("pointercancel", stopDragging);
+            // Update active filter count
+            const off = switches.filter(s => !s.checked).length;
+            filterCount.textContent = off;
+            filterCount.hidden = off === 0;
+        }
 
-            function stopDragging(event) {
-                isDragging = false; 
-                mapContainer.releasePointerCapture?.(event.pointerId);
-                mapContainer.classList.remove("dragging");
+        // Search buildings as the user types
+        search.addEventListener('input', applyFilters);
+
+        // Update filters when switches change
+        switches.forEach(s =>
+            s.addEventListener('change', applyFilters)
+        );
+
+        // Reset all filters
+        resetFilters.addEventListener('click', () => {
+            switches.forEach(s => s.checked = true);
+            applyFilters();
+        });
+
+        // Open and close filter menu
+        filterBtn.addEventListener('click', () => {
+            filterMenu.hidden = !filterMenu.hidden;
+            filterBtn.setAttribute('aria-expanded',!filterMenu.hidden);
+        });
+
+        // Close filter menu when clicking outside
+        document.addEventListener('click', e => {
+            if (!e.target.closest('.filter-wrap')) {
+                filterMenu.hidden = true;
+                filterBtn.setAttribute('aria-expanded', 'false');
             }
-        
+	});
 
-
-            function zoomIn() {
-                zoomLevel += 0.1;
-                updateMap();
-            }
-
-            function zoomOut() {
-                if (zoomLevel > 1) {
-                zoomLevel -= 0.1;
-                updateMap();
-                }
-            }
-
-            function updateMap() {
-                const containerWidth = mapContainer.clientWidth;
-                const containerHeight = mapContainer.clientHeight;
-
-                const mapWidth = containerWidth * zoomLevel;
-                const mapHeight = containerHeight * zoomLevel;
-
-                const minimumX = Math.min(0, containerWidth - mapWidth);
-                const minimumY = Math.min(0, containerHeight - mapHeight);
-
-                mapX = Math.max(minimumX, Math.min(mapX,0));
-                mapY = Math.max(minimumY, Math.min(mapY, 0));
-
-                mapContent.style.transform = `translate(${mapX}px, ${mapY}px) scale(${zoomLevel})`;
-            }
-            </script>
-    </body>
-    </html>
+        // Close filter menu with Escape key
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') { filterMenu.hidden = true; }
+        });
+    </script>
+</body>
+</html>
